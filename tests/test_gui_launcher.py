@@ -41,7 +41,8 @@ def test_qt_gui_disables_user_zoom_controls() -> None:
     assert "installEventFilter(self)" in content
     assert "input_widget.installEventFilter(self)" in content
     assert "application.installEventFilter(self)" not in content
-    assert '"--disable-direct-composition"' in content
+    assert 'software_rendering = "--software-rendering" in parser_arguments' in content
+    assert "software_rendering=software_rendering" in content
     assert "def exitApplication" in content
     assert 'smoke_test = "--smoke-test" in parser_arguments' in content
     assert "frontendReady.connect" in content
@@ -112,14 +113,19 @@ def test_windows_packaging_builds_an_installed_app_and_preserves_recovery_data()
     assert 'if /I "%%~A"=="--installer"' in build
     assert "if not defined PYTRTT_BUILD_INSTALLER exit /b 0" in build
     assert 'python -m pip install "pyinstaller>=6" "pillow>=11"' in build
-    assert 'python -m pip install "pyside6>=6.10.1,<6.11"' in build
+    assert 'python -m pip install "pyside6>=6.10.3,<6.11"' in build
+    assert "$env:PYTRTT_BUILD_ROOT 'dist\\PyTRTT.exe'" in build
+    assert "-NoNewWindow -PassThru" in build
+    smoke_command = build.index("echo Running packaged GUI smoke test...")
+    assert 'if not "%ERRORLEVEL%"=="0" exit /b 1' in build[smoke_command:]
     assert "ISCC.exe" in build
     assert "generate_windows_version.py" in build
     assert "/DAppVersion=%PYTRTT_VERSION%" in build
     assert "'dist\\PyTRTT.exe'" in build
     assert "'--smoke-test','--debug-log'" in build
     assert "WaitForExit(180000)" in build
-    assert "Stop-Process -Id $p.Id" in build
+    assert "taskkill.exe" in build
+    assert "/PID $p.Id /T /F" in build
     assert "$null = $p.Handle" in build
     assert "if ($null -eq $p.ExitCode)" in build
     assert ".VersionInfo.ProductVersion" in archive

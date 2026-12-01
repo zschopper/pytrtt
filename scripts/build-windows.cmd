@@ -17,10 +17,10 @@ if errorlevel 1 (
   if errorlevel 1 exit /b 1
 )
 
-python -c "import PySide6" >nul 2>nul
+python -c "import PySide6; assert (6, 10, 3) <= tuple(map(int, PySide6.__version__.split('.'))) < (6, 11)" >nul 2>nul
 if errorlevel 1 (
-  echo PySide6 is missing. Installing the GUI runtime...
-  python -m pip install "pyside6>=6.10.1,<6.11"
+  echo Installing the supported PySide6 GUI runtime...
+  python -m pip install "pyside6>=6.10.3,<6.11"
   if errorlevel 1 exit /b 1
 )
 
@@ -48,8 +48,8 @@ if errorlevel 1 exit /b 1
 echo Standalone executable: %CD%\dist\PyTRTT.exe
 
 echo Running packaged GUI smoke test...
-powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$p = Start-Process -FilePath 'dist\PyTRTT.exe' -ArgumentList '--smoke-test','--debug-log' -PassThru; $null = $p.Handle; if (-not $p.WaitForExit(180000)) { Stop-Process -Id $p.Id -ErrorAction SilentlyContinue; Write-Error 'Packaged smoke timed out; inspect PyTRTT debug and hang logs.'; exit 1 }; $p.Refresh(); if ($null -eq $p.ExitCode) { Write-Error 'Packaged smoke exit code unavailable.'; exit 1 }; exit $p.ExitCode"
-if errorlevel 1 exit /b 1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$p = Start-Process -FilePath (Join-Path $env:PYTRTT_BUILD_ROOT 'dist\PyTRTT.exe') -ArgumentList '--smoke-test','--debug-log' -NoNewWindow -PassThru; $null = $p.Handle; if (-not $p.WaitForExit(180000)) { if (-not $p.HasExited) { & (Join-Path $env:SystemRoot 'System32\taskkill.exe') /PID $p.Id /T /F }; Write-Error 'Packaged smoke timed out; inspect PyTRTT debug and hang logs.'; exit 1 }; $p.Refresh(); if ($null -eq $p.ExitCode) { Write-Error 'Packaged smoke exit code unavailable.'; exit 1 }; exit $p.ExitCode"
+if not "%ERRORLEVEL%"=="0" exit /b 1
 
 if not defined PYTRTT_BUILD_INSTALLER exit /b 0
 

@@ -8,7 +8,8 @@ param(
     [Parameter(Mandatory=$true)][string]$OutputRoot,
     [switch]$OfflineConfirmed,
     [switch]$PythonlessConfirmed,
-    [switch]$Preliminary
+    [switch]$Preliminary,
+    [switch]$SoftwareRendering
 )
 $ErrorActionPreference = 'Stop'
 if ($env:OS -ne 'Windows_NT') { throw 'Native Windows is required.' }
@@ -38,6 +39,7 @@ $summary = [ordered]@{
     schema = 1; platform = 'win32'; windows_version = [Environment]::OSVersion.VersionString
     offline_confirmed = [bool]$OfflineConfirmed; pythonless_confirmed = [bool]$PythonlessConfirmed
     preliminary = [bool]$Preliminary
+    software_rendering = [bool]$SoftwareRendering
     release = @{sha256=$ReleaseSha256.ToLowerInvariant(); smoke_exit_code=$null}
     test = @{sha256=$TestSha256.ToLowerInvariant()}
     runs = @(); status = 'running'; manual_release_acceptance = 'pending'
@@ -45,7 +47,8 @@ $summary = [ordered]@{
 function Save-Summary {
     $summary | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath (Join-Path $root 'summary.json') -Encoding UTF8
 }
-function Invoke-TestProcess([string]$Exe, [string[]]$Arguments, [string]$Label) {
+function Invoke-TestProcess([string]$Exe, [string[]]$Arguments, [string]$Label,
+    [ValidateRange(1,180000)][int]$TimeoutMilliseconds = 180000) {
     $logs = Join-Path $root 'processes'
     New-Item -ItemType Directory -Path $logs -Force | Out-Null
     $name = $Label -replace '[^a-zA-Z0-9-]', '_'
@@ -57,11 +60,18 @@ function Invoke-TestProcess([string]$Exe, [string[]]$Arguments, [string]$Label) 
     $null = $process.Handle
     @{event='started'; label=$Label; pid=$process.Id; utc=[DateTime]::UtcNow.ToString('o')} |
         ConvertTo-Json -Compress | Add-Content -LiteralPath (Join-Path $logs 'events.jsonl') -Encoding UTF8
-    if (-not $process.WaitForExit(180000)) {
+    if (-not $process.WaitForExit($TimeoutMilliseconds)) {
         @{event='timeout'; label=$Label; pid=$process.Id; elapsed_ms=$clock.ElapsedMilliseconds} |
             ConvertTo-Json -Compress | Add-Content -LiteralPath (Join-Path $logs 'events.jsonl') -Encoding UTF8
-        # Stop only the exact child started by this runner, never a user's application by name.
-        Stop-Process -Id $process.Id -ErrorAction SilentlyContinue
+        # The retained handle anchors this exact root; never target applications by name.
+        # Onefile builds have a parent bootloader and a Python child, so stop the whole tree.
+        if (-not $process.HasExited) {
+            & "$env:SystemRoot\System32\taskkill.exe" /PID $process.Id /T /F 2>&1 |
+                Out-File -LiteralPath (Join-Path $logs ($name + '.termination.log')) -Encoding UTF8
+            $terminationCode = $LASTEXITCODE
+            @{event='tree-termination'; label=$Label; pid=$process.Id; code=$terminationCode} |
+                ConvertTo-Json -Compress | Add-Content -LiteralPath (Join-Path $logs 'events.jsonl') -Encoding UTF8
+        }
         throw "Timeout: $Label (PID $($process.Id)); evidence retained at $root"
     }
     $process.Refresh()
@@ -79,6 +89,7 @@ try {
     Remove-Item Env:QT_QPA_PLATFORM -ErrorAction SilentlyContinue
     Remove-Item Env:QTWEBENGINE_CHROMIUM_FLAGS -ErrorAction SilentlyContinue
     Remove-Item Env:QT_SCALE_FACTOR -ErrorAction SilentlyContinue
+    if ($SoftwareRendering) { $env:QTWEBENGINE_CHROMIUM_FLAGS = '--disable-gpu' }
     $env:LOCALAPPDATA = Join-Path $root 'release-user'
     $summary.release.smoke_exit_code = Invoke-TestProcess (Join-Path $app 'PyTRTT.exe') @('--smoke-test','--debug-log') 'release smoke'
     Save-Summary

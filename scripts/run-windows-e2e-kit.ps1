@@ -4,7 +4,8 @@ param(
     [Parameter(Mandatory=$true)][string]$OutputRoot,
     [switch]$OfflineConfirmed,
     [switch]$PythonlessConfirmed,
-    [switch]$Preliminary
+    [switch]$Preliminary,
+    [switch]$SoftwareRendering
 )
 $ErrorActionPreference = 'Stop'
 if ($Preliminary -and $PythonlessConfirmed) { throw 'A preliminary run must not claim Pythonless acceptance.' }
@@ -26,5 +27,6 @@ $arguments = @{
     OfflineConfirmed = $OfflineConfirmed
     PythonlessConfirmed = $PythonlessConfirmed
     Preliminary = $Preliminary
+    SoftwareRendering = $SoftwareRendering
 }
 & $runner @arguments

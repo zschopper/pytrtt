@@ -83,6 +83,92 @@ def invoke(script: str, *arguments: str) -> subprocess.CompletedProcess[str]:
     )
 
 
+def test_timeout_stops_owned_descendants_but_not_unrelated_process(tmp_path: Path) -> None:
+    runner = ROOT / "scripts/test-windows-e2e.ps1"
+    assert "TimeoutMilliseconds" in runner.read_text(encoding="utf-8")
+    sleeper = tmp_path / "sleeper.ps1"
+    sleeper.write_text("Start-Sleep -Seconds 120\n", encoding="utf-8")
+    parent = tmp_path / "parent.ps1"
+    parent.write_text(
+        "$p = Start-Process (Join-Path $PSHOME 'powershell.exe') "
+        "-ArgumentList @('-NoProfile','-ExecutionPolicy','Bypass','-File', "
+        "('\"{0}\"' -f $args[0])) -PassThru\n"
+        "$null = $p.Handle\n"
+        "@{parent=$PID; child=$p.Id} | ConvertTo-Json | "
+        "Set-Content (Join-Path $PSScriptRoot 'tree.json') -Encoding UTF8\n"
+        "Start-Sleep -Seconds 120\n",
+        encoding="utf-8",
+    )
+    harness = tmp_path / "timeout.ps1"
+    harness.write_text(
+        "$ErrorActionPreference = 'Stop'\n"
+        "$root=$PSScriptRoot; $app=$root\n"
+        "$tokens=$null; $errors=$null\n"
+        "$ast=[System.Management.Automation.Language.Parser]::ParseFile("
+        "$args[0], [ref]$tokens, [ref]$errors)\n"
+        "$fn=$ast.Find({param($n) "
+        "$n -is [System.Management.Automation.Language.FunctionDefinitionAst] "
+        "-and $n.Name -eq 'Invoke-TestProcess'}, $true)\n"
+        "Invoke-Expression $fn.Extent.Text\n"
+        "Invoke-TestProcess (Join-Path $PSHOME 'powershell.exe') "
+        "@('-NoProfile','-ExecutionPolicy','Bypass','-File', "
+        "('\"{0}\"' -f $args[1]), ('\"{0}\"' -f $args[2])) "
+        "'timeout-fixture' -TimeoutMilliseconds 5000\n",
+        encoding="utf-8",
+    )
+    sibling = subprocess.Popen(
+        ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(sleeper)],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    try:
+        result = subprocess.run(
+            [
+                "powershell.exe",
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                str(harness),
+                str(runner),
+                str(parent),
+                str(sleeper),
+            ],
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=False,
+        )
+        assert result.returncode != 0 and "Timeout:" in result.stderr
+        tree = json.loads((tmp_path / "tree.json").read_text(encoding="utf-8-sig"))
+        query = subprocess.run(
+            [
+                "powershell.exe",
+                "-NoProfile",
+                "-Command",
+                f"@(Get-Process -Id {tree['parent']},{tree['child']} "
+                "-ErrorAction SilentlyContinue).Count",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
+        )
+        assert query.stdout.strip() == "0", query.stdout + query.stderr
+        assert sibling.poll() is None
+        events = [
+            json.loads(line)
+            for line in (tmp_path / "processes/events.jsonl")
+            .read_text(encoding="utf-8-sig")
+            .splitlines()
+        ]
+        assert [event["event"] for event in events] == ["started", "timeout", "tree-termination"]
+        assert events[-1]["code"] == 0
+    finally:
+        sibling.terminate()
+        sibling.wait(timeout=10)
+
+
 def make_kit(tmp_path: Path) -> Path:
     release, test = tmp_path / "release.exe", tmp_path / "test.exe"
     release.write_bytes(b"not executable: release fixture")

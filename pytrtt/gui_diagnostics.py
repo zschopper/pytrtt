@@ -7,6 +7,18 @@ from contextlib import contextmanager
 from pathlib import Path
 
 
+def chromium_flags(platform: str, existing: str, *, software_rendering: bool) -> str:
+    """Preserve caller flags and add only explicitly requested rendering changes."""
+    flags = existing.split()
+    additions = ["--disable-direct-composition"] if platform == "win32" else []
+    if software_rendering:
+        additions.append("--disable-gpu")
+    for flag in additions:
+        if flag not in flags:
+            flags.append(flag)
+    return " ".join(flags)
+
+
 @contextmanager
 def hang_diagnostics(path: Path | None) -> Iterator[None]:
     """Dump Python thread stacks periodically until the debug session finishes."""

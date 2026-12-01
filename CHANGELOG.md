@@ -4,6 +4,15 @@
 
 ### Latest status — 2026-12-01
 
+- Updated Windows Qt/PySide6 to 6.10.3 and rebuilt both EXEs. All 26 native source GUI cases and 10/10
+  isolated default-rendering release-smoke repetitions passed, as did the full preliminary packaged matrix;
+  manual acceptance is tracked in the
+  [Windows report](docs/windows-e2e.md). Software rendering remains an explicit compatibility option.
+- Added owned-process-tree timeout cleanup and explicit QApplication disposal. Build smoke now runs the
+  local Windows artifact without shell execution and rejects negative as well as positive failure codes.
+- Rebuilt the diagnostic Windows artifacts from clean commit `658ed20`. The full preliminary packaged matrix passed,
+  but one of three isolated smoke repetitions timed out after completed GUI disposal. Preserve that failed series;
+  this older Qt 6.10.1 failure is retained, not erased by a successful retry.
 - Closed the Hungarian TR2013 contextual audit for Steam build `9573671`; accepted language decisions are recorded
   in the [final report](translations/tomb-raider/hu/audit.md). Runtime binding caveats remain technical limitations,
   not open language decisions. The revised text has no new game-appearance verification.

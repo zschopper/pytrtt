@@ -8,6 +8,19 @@ import pytest
 from pytrtt.gui_diagnostics import hang_diagnostics
 
 
+@pytest.mark.parametrize("platform", ["win32", "linux"])
+def test_software_rendering_is_explicit_and_preserves_flags(platform: str) -> None:
+    from pytrtt.gui_diagnostics import chromium_flags
+
+    normal = chromium_flags(platform, "--existing", software_rendering=False)
+    assert "--disable-gpu" not in normal.split()
+    assert "--existing" in normal.split()
+    software = chromium_flags(platform, normal, software_rendering=True)
+    assert software.split().count("--disable-gpu") == 1
+    assert chromium_flags(platform, software, software_rendering=True) == software
+    assert ("--disable-direct-composition" in software.split()) == (platform == "win32")
+
+
 def test_watchdog_is_cancelled_before_its_file_closes(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

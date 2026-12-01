@@ -39,6 +39,7 @@ from PySide6.QtWidgets import (
     QPushButton,
     QVBoxLayout,
 )
+from shiboken6 import Shiboken
 
 from pytrtt.application_paths import (
     ensure_game_transaction_root,
@@ -46,7 +47,7 @@ from pytrtt.application_paths import (
     transaction_root,
     transaction_search_roots,
 )
-from pytrtt.gui_diagnostics import hang_diagnostics
+from pytrtt.gui_diagnostics import chromium_flags, hang_diagnostics
 from pytrtt.gui_discovery import (
     GameCatalogEntry,
     InstallationCandidate,
@@ -865,17 +866,21 @@ def _run_application(parser_arguments: list[str]) -> int:
     locale = "hu" if "--hu" in parser_arguments else "en"
     recovery_in_game = "--recovery-in-game" in parser_arguments
     smoke_test = "--smoke-test" in parser_arguments
+    software_rendering = "--software-rendering" in parser_arguments
     qt_arguments = [
         item
         for item in parser_arguments
-        if item not in {"--hu", "--recovery-in-game", "--smoke-test"}
+        if item not in {"--hu", "--recovery-in-game", "--smoke-test", "--software-rendering"}
     ]
-    if sys.platform == "win32":
-        chromium_flags = os.environ.get("QTWEBENGINE_CHROMIUM_FLAGS", "").split()
-        if "--disable-direct-composition" not in chromium_flags:
-            chromium_flags.append("--disable-direct-composition")
-        os.environ["QTWEBENGINE_CHROMIUM_FLAGS"] = " ".join(chromium_flags)
-    LOGGER.info("Creating QApplication: smoke=%s", smoke_test)
+    if sys.platform == "win32" or software_rendering:
+        os.environ["QTWEBENGINE_CHROMIUM_FLAGS"] = chromium_flags(
+            sys.platform,
+            os.environ.get("QTWEBENGINE_CHROMIUM_FLAGS", ""),
+            software_rendering=software_rendering,
+        )
+    LOGGER.info(
+        "Creating QApplication: smoke=%s software_rendering=%s", smoke_test, software_rendering
+    )
     application = QApplication([sys.argv[0], *qt_arguments])
     application.aboutToQuit.connect(lambda: LOGGER.info("Qt about to quit"))
     settings = user_settings()
@@ -914,6 +919,11 @@ def _run_application(parser_arguments: list[str]) -> int:
     window.deleteLater()
     application.sendPostedEvents(None, QEvent.Type.DeferredDelete)
     LOGGER.info("Window disposal finished; returning code=%d", exit_code)
+    # Do not defer Qt/WebEngine global teardown to Python interpreter finalization.
+    # This application was created here and all its windows have already been destroyed.
+    LOGGER.info("Disposing QApplication")
+    Shiboken.delete(application)
+    LOGGER.info("QApplication disposal finished")
     return exit_code
 
 

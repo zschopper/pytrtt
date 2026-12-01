@@ -4,14 +4,97 @@
 
 The scripts and synthetic source tests are implemented. The latest source verification after the 2026-12-01
 language-directory migration passed on Linux and native Windows; see [source-suite results](gui-e2e.md).
-Both EXEs were rebuilt from clean commit `6c29f01` after that migration. The isolated preliminary matrix passed;
-see the latest build record below. A repeated version string does not identify a build.
+The current Windows candidate uses Qt/PySide6 6.10.3. All 26 native source GUI cases and 10/10
+isolated release-smoke repetitions passed with default rendering (no GPU-disabling override).
+The full preliminary packaged matrix also passed; release readiness is not established. Earlier Qt 6.10.1 diagnostic
+builds reproduced an intermittent process-exit hang. A repeated version string does not identify a build.
 
 Start with **Build machine preparation**, then run the transferred kit as documented under
 **Automated run on the acceptance VM**. Use preliminary mode on a development machine; do not confirm isolation
 that was not actually established. Review the evidence and complete the manual checklist before release approval.
 Clean-machine acceptance, actual Windows display-setting scaling, shell-dialog/accessibility checks and a full
 release-catalog cycle on an explicitly approved disposable game copy remain pending.
+
+## Instrumented build and intermittent shutdown
+
+### Qt 6.10.3 candidate — 2026-12-01
+
+The Windows dependency minimum and lockfile now select PySide6 6.10.3; Linux remains on its existing Qt branch.
+Qt's [6.10.3 release notes](https://github.com/qt/qtreleasenotes/blob/dev/qt/6.10.3/release-note.md)
+include QTBUG-141739 (sporadic deadlocks during WebEngineView destruction). This is a relevant candidate,
+not a confirmed identification of our native hang.
+Both EXEs were rebuilt from `658ed20` plus the retained dirty-source snapshot:
+
+- Release SHA-256: `E48A0C1AFBEB73DCEF1F5DBDFD05C4884128907D3B0EF7013CF531ABF8C82E61`.
+- Test SHA-256: `79232727948F36C43214D028C4A268140DE05BA27D1A6CBE1C5DB49E78953E12`.
+- Build record: `qt6103-20261201-121426-5916d357` under the local `e2e-build-records` directory.
+- Default-rendering repeated smoke: `qt6103-hardware-repeat-20261201-122311`; all 10 passed.
+- Packaged preliminary matrix: `qt6103-hardware-20261201-122738-57bd72ba-matrix`; release smoke and all
+  eight install/restore stages passed at Qt scale factors 100/125/150/200%, with `software_rendering=false`.
+  The evidence validator accepted hashes, restored bytes, backups, journals and required logs; all eight
+  stage screenshots were visually reviewed without observed control overlap. Each stage reports Qt 6.10.3.
+- Additional isolated local smoke: `qt6103-local-launch-20261201-122219`; exit zero.
+- Native Windows source checks: 19 targeted tests and all 26 GUI cases passed.
+- Linux full checks: 520 passed, 6 Windows-only skips and 45 deselected; static and Markdown checks passed.
+- Both Analysis inventories matched exactly the 21 allowed catalog translation/font assets.
+
+The initial build-smoke launcher blocked on the shared `W:` path before producing new GUI logs.
+Its precisely identified PowerShell launcher was manually stopped; this attempt is not a successful smoke.
+The old batch `if errorlevel 1` did not reject its negative termination code, so the recorded
+`RELEASE_BUILD_EXIT=0` is not proof of smoke success. The revised command uses the local Windows build-cache
+EXE with shell execution disabled, and rejects every nonzero launcher code; that command passed separately.
+The build snapshot retains the original build script and test; their later launcher/gate corrections are
+source changes after that snapshot and do not alter the already-built EXE bytes.
+The original snapshot and subsequent launcher correction are retained separately in the build record.
+The previous shutdown hang was not reproduced in this verification. This supports adopting the patch update,
+but does not prove which upstream issue caused it or guarantee all hardware/driver combinations.
+Clean-machine, offline/Pythonless and manual release gates remain pending for these exact artifact hashes.
+
+### Optional software rendering
+
+The source now supports `PyTRTT.exe --software-rendering` as an explicit compatibility option.
+It adds Chromium's `--disable-gpu` flag without changing the normal Windows rendering default or sandbox.
+The Qt 6.10.3 artifacts above contain this switch; older Qt 6.10.1 artifacts must be rebuilt before using it.
+For a packaged matrix, pass `-SoftwareRendering` to `test-windows-e2e.ps1` or the transferred kit runner.
+The runner records `software_rendering` in `summary.json` and applies the mode to both executables.
+Prepare a fresh kit after changing its scripts so its manifest hashes remain valid.
+Software-mode evidence must not be presented as a normal-rendering acceptance result.
+
+The earlier Qt 6.10.1 lifecycle candidate explicitly destroys QApplication before interpreter shutdown.
+Its normal-rendering smoke series still timed out on attempt 2, inside QApplication destruction; this is not
+a confirmed shutdown fix. Timeout handling now terminates the owned process tree, with a native regression
+checking that an unrelated same-name process survives.
+The same candidate passed 10/10 isolated software-rendering smoke attempts using the environment flag;
+the new CLI switch is included in the Qt 6.10.3 artifacts, but a complete software-mode packaged matrix has
+not been run. Default-rendering results above are separate from that compatibility-mode evidence.
+Evidence is retained under `software-diagnostic-20261201-112147-ebbdfc61-smoke` and
+`shutdown-20261201-111750-5e0a2595-smoke` in the local E2E results directory.
+
+On 2026-12-01, both version `0.2.0` artifacts were rebuilt from clean source commit `658ed20`:
+
+- Release SHA-256: `BFCCA41AB290D281B34337E13405DA94F100AA9AB77698E2BEB554E8B5FD8FFB`.
+- Test SHA-256: `F58C26F7564B88F0E350BA70D335D148008D77D405598975405B490CF07BD94B`.
+- Build record: `release-refresh-20261201-104546-97fa16c2`.
+- Transfer kit: `transfer-kit-diagnostics-20261201-105414-25c8c371`.
+- Failed smoke-series evidence: `diagnostics-20261201-105414-25c8c371-smoke`.
+- Separate successful matrix: `diagnostics-20261201-105414-25c8c371-matrix`.
+
+The build-script smoke passed. Three subsequent isolated release-smoke attempts produced two zero exits
+(16.465 and 17.113 seconds) and one timeout at 180.039 seconds. All three GUI logs reached frontend readiness,
+event-loop exit with code zero, and completed window/WebEngine disposal. The failed third attempt's Python
+watchdog file contains only its armed marker, not a thread dump. This suggests a later process-finalization problem;
+it does not identify a native root cause. The DirectComposition diagnostic occurred in successful attempts too.
+The failed series remains failed. The timeout stopped parent PID 1936 but left test child PID 44648 alive;
+the exact child was separately verified and stopped. The current runner's process-tree cleanup addresses this
+earlier runner limitation independently of the Qt update.
+
+A separately launched preliminary matrix then passed the release smoke and all eight packaged stages at Qt
+factors 100/125/150/200%. The validator confirmed original bytes, unchanged backups and restored journals.
+All eight stage screenshots were inspected; primary footer controls were visible without overlap.
+Both Analysis inventories matched exactly the 21 catalog-allowlisted translation/font files.
+Build source identity, Analysis/warnings/xref and the build-smoke logs were retained with the build record.
+The successful matrix does not clear the intermittent shutdown failure or establish offline, Pythonless,
+clean-machine, actual Windows DPI, accessibility or full release-catalog acceptance.
 
 ## Post-migration build and preliminary verification
 
@@ -62,8 +145,8 @@ and a release-catalog cycle remain unverified.
 The Windows runner retains per-process stdout/stderr under `processes/` and an `events.jsonl` with start,
 exit/timeout, PID and elapsed-time records. GUI debug logs include lifecycle markers; a debug-only Python stack
 watchdog records long-running sessions. The build-script smoke also enables debug logging and has a 180-second
-external timeout. These source changes require rebuilding both EXEs before their in-process diagnostics are available;
-the recorded `6c29f01` binaries above do not contain the new instrumentation.
+external timeout. The `658ed20` instrumented binaries include these diagnostics;
+the older `6c29f01` binaries do not. See the latest record for the reproduced post-GUI shutdown hang.
 See [diagnostic retention](gui-e2e.md#diagnostic-logging-and-retention) before deleting logs or sharing evidence.
 
 The normal `PyTRTT.exe` embeds the release catalog and translation packages. It has no fixture injection switch.

@@ -65,6 +65,7 @@ Use `--basetemp PATH` only with a disposable directory: pytest owns and may clea
 
 With `--debug-log`, the GUI records lifecycle boundaries (window creation, frontend load/readiness,
 event-loop exit and WebEngine disposal), process IDs and JavaScript console/renderer diagnostics.
+It also records the explicit software-rendering choice and QApplication disposal boundaries.
 A per-process `hang-<pid>.log` beside the rotating GUI log dumps Python thread stacks every 60 seconds
 until the GUI session returns. This is diagnostic only: a dump does not prove a hang, and cannot explain
 native deadlocks on its own. It does not cover interpreter shutdown after the GUI function returns.
@@ -77,10 +78,11 @@ screenshots and recovery payloads until release acceptance is settled. The curre
 GUI logs, so deleting them prevents revalidation of that directory. A summary alone is not equivalent evidence.
 No automatic cleanup is performed. Logs can contain local paths and console content; review before sharing.
 
-Instrumentation verification on 2026-12-01: default Linux checks passed 518 tests, with 5 native-Windows-only
-skips and 45 deselections; the full Linux GUI suite passed 26 tests. Native Windows passed the targeted debug
-smoke/watchdog/packaging selection (5 tests) and all 5 kit/process-log tests, including nonzero child exit codes.
-Ruff, formatting, mypy and Markdown passed. The logging changes have not yet been rebuilt into the retained EXEs.
+Latest source verification on 2026-12-01: default Linux checks passed 520 tests, with 6 native-Windows-only
+skips and 45 deselections. Native Windows with Qt 6.10.3 passed 19 targeted tests and all 26 GUI cases;
+the earlier full Linux GUI suite also passed 26 tests. Ruff, formatting, mypy and Markdown passed.
+The [Windows record](windows-e2e.md#qt-6103-candidate--2026-12-01) tracks the new artifacts and repeated
+default-rendering smoke results separately from the retained Qt 6.10.1 shutdown failures.
 
 ## Current coverage and remaining work
 

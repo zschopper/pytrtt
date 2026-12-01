@@ -94,19 +94,21 @@ def test_gui_case(tmp_path: Path, case: str) -> None:
         assert snapshot["window_visible"] is (case == "07-rollback-failure")
 
 
-def test_smoke_disposes_window_before_qt_shutdown(tmp_path: Path) -> None:
+def test_smoke_disposes_window_and_application_before_interpreter_shutdown(tmp_path: Path) -> None:
     env = os.environ.copy()
     env["LOCALAPPDATA"] = str(tmp_path / "user")
+    env["XDG_STATE_HOME"] = str(tmp_path / "state")
+    env["XDG_CONFIG_HOME"] = str(tmp_path / "config")
     if sys.platform.startswith("linux"):
         env.setdefault("QT_QPA_PLATFORM", "offscreen")
         env.setdefault("QTWEBENGINE_CHROMIUM_FLAGS", "--disable-gpu --no-sandbox")
     command = (
-        "from pytrtt.qt_gui import main, TranslationWindow; "
+        "from pytrtt.qt_gui import main; "
         "from PySide6.QtWidgets import QApplication; "
         "code = main(['--smoke-test', '--debug-log']); "
         "assert code == 0; "
-        "assert not any(isinstance(w, TranslationWindow) for w in QApplication.topLevelWidgets()), "
-        "'TranslationWindow survived the GUI event loop'"
+        "assert QApplication.instance() is None, "
+        "'QApplication survived main and was left to interpreter shutdown'"
     )
     with (tmp_path / "smoke-process.log").open("w", encoding="utf-8") as log:
         result = subprocess.run(
@@ -128,6 +130,8 @@ def test_smoke_disposes_window_before_qt_shutdown(tmp_path: Path) -> None:
         "Qt event loop finished: code=0",
         "Disposing window and WebEngine page",
         "Window disposal finished; returning code=0",
+        "Disposing QApplication",
+        "QApplication disposal finished",
     ]
     positions = [output.index(marker) for marker in markers]
     assert positions == sorted(positions), output
