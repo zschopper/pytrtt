@@ -3,7 +3,7 @@
 Load the union of files needed for the actual work. Do not load every domain merely because this is a translation tool.
 Paths below are relative to this directory. Root instructions always apply.
 
-- Planning, priorities, decisions, status: [planning.md](planning.md).
+- Planning, priorities, decisions, status and milestone cleanup reviews: [planning.md](planning.md).
 - New or extended game/build/language project: [translation/project-workflow.md](translation/project-workflow.md).
 - Translate/proofread strings: [guidelines](translation/guidelines.md),
   [terminology](translation/terminology.md), [QA](translation/quality-assurance.md).
@@ -14,6 +14,7 @@ Paths below are relative to this directory. Root instructions always apply.
   [binary safety](file-formats/binary-safety.md), [encoding](file-formats/text-encoding.md).
 - Historical code, reference translations, provenance: [references.md](references.md).
 - Documents, including these instructions: [documentation.md](documentation.md).
+- Test-log retention and evidence protection: [development/testing.md](development/testing.md#logs-and-evidence-retention).
 
 For a new translation project, start with its workflow and load domain guidance as each phase needs it.
 For import/export code, combine Development, translation QA, and File Formats; add language guidance if editing prose.

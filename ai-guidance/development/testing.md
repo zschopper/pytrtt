@@ -20,3 +20,21 @@
   Documentation changes require Markdown lint; no new behavior tests are needed for prose-only edits.
 - For binary changes, verify structural invariants, unchanged bytes, and restoration, not just successful execution.
   Review the final diff for accidental edits; claim in-game success only after an actual game test.
+
+## Logs and evidence retention
+
+- Preserve full diagnostics for failed, interrupted, flaky or unexplained runs until the issue is resolved and their
+  retention is explicitly reviewed. A later successful retry does not erase the earlier failure or establish a fix.
+- Successful routine development runs may become cleanup candidates after review when their inputs are reproducible,
+  no unresolved issue relies on them, and unique results have been recorded. Do not retain every duplicate verbose log
+  indefinitely; use bounded/rotating application logs and isolated per-run test output.
+- Keep complete release-candidate acceptance evidence until acceptance and retention decisions are settled:
+  exact source/build identities and artifact hashes, summary, stage reports, screenshots, required logs and recovery
+  payloads/journals. Retain the artifacts needed by the actual verifier; a short summary is not equivalent evidence.
+  Do not prune an evidence directory and still claim it can be revalidated.
+- Keep first recovery backups and original inputs protected even after successful restoration. Test recovery payloads
+  are not ordinary logs. Do not delete the only retained build or diagnostic evidence for an unresolved issue.
+- Redact or review paths, console content and other potentially private data before sharing diagnostics.
+  Avoid logging translation payloads, secrets or unnecessary environment contents.
+- Cleanup must follow [milestone housekeeping](../planning.md#milestone-housekeeping): preview exact targets, respect
+  user authorization, preserve uncertain material and report removals. Do not silently add scheduled or automatic deletion.
