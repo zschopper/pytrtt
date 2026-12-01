@@ -16,8 +16,9 @@
 - After migration, default Linux tests passed 516 tests with 3 platform skips; native Windows passed 517 with
   2 platform skips. Both deselected 45 opt-in tests. The Linux GUI suite passed 26 tests; four targeted native
   Windows GUI regressions passed. Static and Markdown checks passed.
-- Packaged evidence predates the directory migration: both EXEs need rebuilding and new hash-bound verification.
-  Clean-machine and manual release acceptance remain pending; source results do not establish release readiness.
+- Rebuilt both EXEs after migration from clean commit `6c29f01`; isolated preliminary release smoke and all eight
+  packaged stages passed with new pinned hashes. The initial direct smoke hung and required manual termination;
+  its cause remains undetermined. Clean-machine and manual release acceptance remain pending.
 
 ### Earlier unreleased work — from 2026-10-26
 

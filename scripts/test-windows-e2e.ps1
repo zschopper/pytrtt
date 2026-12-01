@@ -46,13 +46,27 @@ function Save-Summary {
     $summary | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath (Join-Path $root 'summary.json') -Encoding UTF8
 }
 function Invoke-TestProcess([string]$Exe, [string[]]$Arguments, [string]$Label) {
-    $process = Start-Process -FilePath $Exe -ArgumentList $Arguments -WorkingDirectory $app -PassThru
+    $logs = Join-Path $root 'processes'
+    New-Item -ItemType Directory -Path $logs -Force | Out-Null
+    $name = $Label -replace '[^a-zA-Z0-9-]', '_'
+    $clock = [Diagnostics.Stopwatch]::StartNew()
+    $process = Start-Process -FilePath $Exe -ArgumentList $Arguments -WorkingDirectory $app -PassThru `
+        -RedirectStandardOutput (Join-Path $logs ($name + '.stdout.log')) `
+        -RedirectStandardError (Join-Path $logs ($name + '.stderr.log'))
+    # Cache the handle before exit; PowerShell 5.1 can otherwise lose redirected child exit codes.
+    $null = $process.Handle
+    @{event='started'; label=$Label; pid=$process.Id; utc=[DateTime]::UtcNow.ToString('o')} |
+        ConvertTo-Json -Compress | Add-Content -LiteralPath (Join-Path $logs 'events.jsonl') -Encoding UTF8
     if (-not $process.WaitForExit(180000)) {
+        @{event='timeout'; label=$Label; pid=$process.Id; elapsed_ms=$clock.ElapsedMilliseconds} |
+            ConvertTo-Json -Compress | Add-Content -LiteralPath (Join-Path $logs 'events.jsonl') -Encoding UTF8
         # Stop only the exact child started by this runner, never a user's application by name.
         Stop-Process -Id $process.Id -ErrorAction SilentlyContinue
         throw "Timeout: $Label (PID $($process.Id)); evidence retained at $root"
     }
     $process.Refresh()
+    @{event='exited'; label=$Label; pid=$process.Id; code=$process.ExitCode; elapsed_ms=$clock.ElapsedMilliseconds} |
+        ConvertTo-Json -Compress | Add-Content -LiteralPath (Join-Path $logs 'events.jsonl') -Encoding UTF8
     if ($process.ExitCode -ne 0) { throw "$Label exited with code $($process.ExitCode)" }
     return $process.ExitCode
 }

@@ -14,6 +14,55 @@ pytestmark = pytest.mark.skipif(
 )
 
 
+@pytest.mark.parametrize("code", [0, 7])
+def test_process_runner_retains_outputs_and_exit_events(tmp_path: Path, code: int) -> None:
+    child = tmp_path / "child.ps1"
+    child.write_text(f"Write-Output 'child output'\nexit {code}\n", encoding="utf-8")
+    harness = tmp_path / "harness.ps1"
+    harness.write_text(
+        "$ErrorActionPreference = 'Stop'\n"
+        "$root = $PSScriptRoot; $app = $root\n"
+        "$tokens = $null; $errors = $null\n"
+        "$ast = [System.Management.Automation.Language.Parser]::ParseFile("
+        "$args[0], [ref]$tokens, [ref]$errors)\n"
+        "if ($errors.Count) { throw 'Runner syntax errors' }\n"
+        "$fn = $ast.Find({param($n) "
+        "$n -is [System.Management.Automation.Language.FunctionDefinitionAst] "
+        "-and $n.Name -eq 'Invoke-TestProcess'}, $true)\n"
+        "Invoke-Expression $fn.Extent.Text\n"
+        "Invoke-TestProcess (Join-Path $PSHOME 'powershell.exe') "
+        "@('-NoProfile','-File', ('\"{0}\"' -f (Join-Path $root 'child.ps1'))) 'fixture/child'\n",
+        encoding="utf-8",
+    )
+    result = subprocess.run(
+        [
+            "powershell.exe",
+            "-NoProfile",
+            "-ExecutionPolicy",
+            "Bypass",
+            "-File",
+            str(harness),
+            str(ROOT / "scripts/test-windows-e2e.ps1"),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+    assert (result.returncode == 0) is (code == 0), result.stdout + result.stderr
+    logs = tmp_path / "processes"
+    events = [
+        json.loads(line)
+        for line in (logs / "events.jsonl").read_text(encoding="utf-8-sig").splitlines()
+    ]
+    assert [event["event"] for event in events] == ["started", "exited"]
+    assert events[0]["pid"] == events[1]["pid"] > 0
+    assert events[1]["code"] == code
+    assert events[1]["elapsed_ms"] >= 0
+    assert "child output" in (logs / "fixture_child.stdout.log").read_text(encoding="utf-8-sig")
+    assert (logs / "fixture_child.stderr.log").is_file()
+
+
 def invoke(script: str, *arguments: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         [

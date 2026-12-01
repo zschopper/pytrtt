@@ -103,7 +103,7 @@ def test_smoke_disposes_window_before_qt_shutdown(tmp_path: Path) -> None:
     command = (
         "from pytrtt.qt_gui import main, TranslationWindow; "
         "from PySide6.QtWidgets import QApplication; "
-        "code = main(['--smoke-test']); "
+        "code = main(['--smoke-test', '--debug-log']); "
         "assert code == 0; "
         "assert not any(isinstance(w, TranslationWindow) for w in QApplication.topLevelWidgets()), "
         "'TranslationWindow survived the GUI event loop'"
@@ -118,3 +118,16 @@ def test_smoke_disposes_window_before_qt_shutdown(tmp_path: Path) -> None:
             check=False,
         )
     assert result.returncode == 0, (tmp_path / "smoke-process.log").read_text(encoding="utf-8")
+    output = (tmp_path / "smoke-process.log").read_text(encoding="utf-8")
+    markers = [
+        "Creating QApplication",
+        "Creating translation window",
+        "Frontend ready",
+        "Smoke exit requested: code=0",
+        "Qt about to quit",
+        "Qt event loop finished: code=0",
+        "Disposing window and WebEngine page",
+        "Window disposal finished; returning code=0",
+    ]
+    positions = [output.index(marker) for marker in markers]
+    assert positions == sorted(positions), output

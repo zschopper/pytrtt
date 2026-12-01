@@ -33,6 +33,7 @@ from PySide6.QtWidgets import (
 
 from pytrtt import application_paths, gui_support, qt_gui
 from pytrtt.archives import transaction
+from pytrtt.gui_diagnostics import hang_diagnostics
 from pytrtt.gui_discovery import (
     InstallationCandidate,
     discover_epic_installations,
@@ -466,6 +467,11 @@ def accept_native_dialogs(driver: Driver, release: threading.Event | None = None
 
 
 def run(case: str, root: Path) -> None:
+    with hang_diagnostics(root / f"hang-{os.getpid()}.log"):
+        _run(case, root)
+
+
+def _run(case: str, root: Path) -> None:
     fixture = Fixture(root)
     configure(fixture)
     if os.environ.get("PYTRTT_E2E_DEBUG") == "1":

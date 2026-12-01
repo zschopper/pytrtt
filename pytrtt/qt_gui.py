@@ -46,6 +46,7 @@ from pytrtt.application_paths import (
     transaction_root,
     transaction_search_roots,
 )
+from pytrtt.gui_diagnostics import hang_diagnostics
 from pytrtt.gui_discovery import (
     GameCatalogEntry,
     InstallationCandidate,
@@ -88,6 +89,21 @@ def user_settings() -> QSettings:
 
 class LocalApplicationPage(QWebEnginePage):
     """Web page that rejects navigation outside the packaged frontend."""
+
+    def javaScriptConsoleMessage(  # noqa: N802 - Qt virtual method name
+        self,
+        level: QWebEnginePage.JavaScriptConsoleMessageLevel,
+        message: str,
+        line_number: int,
+        source_id: str,
+    ) -> None:
+        LOGGER.debug(
+            "JavaScript console: level=%s source=%s line=%d message=%s",
+            level.name,
+            source_id,
+            line_number,
+            message,
+        )
 
     def acceptNavigationRequest(  # noqa: N802 - Qt virtual method name
         self,
@@ -292,6 +308,7 @@ class GuiBridge(QObject):
     @Slot()
     def reportFrontendReady(self) -> None:  # noqa: N802 - JavaScript API name
         """Report that local content, JavaScript and the typed bridge initialized."""
+        LOGGER.info("Frontend ready")
         self.frontendReady.emit()
 
     @Slot(str)
@@ -629,6 +646,13 @@ class TranslationWindow(QMainWindow):
         self.profile.setHttpCacheType(QWebEngineProfile.HttpCacheType.MemoryHttpCache)
 
         self.page = LocalApplicationPage(self.profile, self)
+        self.page.loadStarted.connect(lambda: LOGGER.info("Frontend load started"))
+        self.page.loadFinished.connect(lambda ok: LOGGER.info("Frontend load finished: ok=%s", ok))
+        self.page.renderProcessTerminated.connect(
+            lambda status, code: LOGGER.warning(
+                "Renderer terminated: status=%s code=%d", status.name, code
+            )
+        )
         self.page.settings().setAttribute(
             QWebEngineSettings.WebAttribute.LocalContentCanAccessRemoteUrls,
             False,
@@ -750,6 +774,11 @@ class TranslationWindow(QMainWindow):
 
     def closeEvent(self, event: QCloseEvent) -> None:  # noqa: N802 - Qt virtual method name
         """Protect active game-file writes from an unsafe window close."""
+        LOGGER.info(
+            "Window close requested: operation_running=%s action=%s",
+            self.bridge.operation_running,
+            self.bridge.active_action,
+        )
         if not self.bridge.operation_running or self.bridge.active_action == "check":
             event.accept()
             return
@@ -806,6 +835,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
     """Run the Qt graphical client."""
     parser_arguments = list(sys.argv[1:] if arguments is None else arguments)
     debug_logging = "--debug-log" in parser_arguments
+    log_path: Path | None = None
     parser_arguments = [item for item in parser_arguments if item != "--debug-log"]
     if debug_logging:
         log_path = configure_debug_logging()
@@ -821,6 +851,17 @@ def main(arguments: Sequence[str] | None = None) -> int:
             PROJECT_ROOT,
             log_path,
         )
+    stack_path = None if log_path is None else log_path.with_name(f"hang-{os.getpid()}.log")
+    with hang_diagnostics(stack_path):
+        try:
+            return _run_application(parser_arguments)
+        except BaseException:
+            LOGGER.exception("GUI lifecycle failed")
+            raise
+
+
+def _run_application(parser_arguments: list[str]) -> int:
+    started = time.monotonic()
     locale = "hu" if "--hu" in parser_arguments else "en"
     recovery_in_game = "--recovery-in-game" in parser_arguments
     smoke_test = "--smoke-test" in parser_arguments
@@ -834,28 +875,45 @@ def main(arguments: Sequence[str] | None = None) -> int:
         if "--disable-direct-composition" not in chromium_flags:
             chromium_flags.append("--disable-direct-composition")
         os.environ["QTWEBENGINE_CHROMIUM_FLAGS"] = " ".join(chromium_flags)
+    LOGGER.info("Creating QApplication: smoke=%s", smoke_test)
     application = QApplication([sys.argv[0], *qt_arguments])
+    application.aboutToQuit.connect(lambda: LOGGER.info("Qt about to quit"))
     settings = user_settings()
     if "--hu" not in parser_arguments:
         stored_locale = settings.value("ui/language", locale, type=str)
         if stored_locale in {"en", "hu"}:
             locale = str(stored_locale)
+    LOGGER.info("Creating translation window")
     window = TranslationWindow(
         Translator(locale),
         settings=settings,
         recovery_in_game=recovery_in_game,
     )
     if smoke_test:
-        window.bridge.frontendReady.connect(lambda: application.exit(0))
-        QTimer.singleShot(30_000, lambda: application.exit(2))
+
+        def finish_smoke(code: int) -> None:
+            LOGGER.info(
+                "Smoke exit requested: code=%d elapsed=%.3fs", code, time.monotonic() - started
+            )
+            application.exit(code)
+
+        window.bridge.frontendReady.connect(lambda: finish_smoke(0))
+        QTimer.singleShot(30_000, lambda: finish_smoke(2))
+    LOGGER.info("Showing window")
     window.show()
     if not smoke_test:
         QTimer.singleShot(0, window.recover_interrupted_operations)
+    LOGGER.info("Entering Qt event loop")
     exit_code = application.exec()
+    LOGGER.info(
+        "Qt event loop finished: code=%d elapsed=%.3fs", exit_code, time.monotonic() - started
+    )
     # Destroy the page/view while Qt and its default WebEngine profile still exist.
     # QObject signal connections can otherwise retain the window until interpreter shutdown.
+    LOGGER.info("Disposing window and WebEngine page")
     window.deleteLater()
     application.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+    LOGGER.info("Window disposal finished; returning code=%d", exit_code)
     return exit_code
 
 
@@ -876,7 +934,7 @@ def configure_debug_logging() -> Path:
     )
     logging.basicConfig(
         level=logging.DEBUG,
-        format="%(asctime)s %(levelname)s %(name)s [%(threadName)s]: %(message)s",
+        format="%(asctime)s %(levelname)s %(name)s [pid=%(process)d %(threadName)s]: %(message)s",
         handlers=[logging.StreamHandler(), file_handler],
         force=True,
     )

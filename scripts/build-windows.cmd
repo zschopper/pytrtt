@@ -48,7 +48,7 @@ if errorlevel 1 exit /b 1
 echo Standalone executable: %CD%\dist\PyTRTT.exe
 
 echo Running packaged GUI smoke test...
-"dist\PyTRTT.exe" --smoke-test
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$p = Start-Process -FilePath 'dist\PyTRTT.exe' -ArgumentList '--smoke-test','--debug-log' -PassThru; $null = $p.Handle; if (-not $p.WaitForExit(180000)) { Stop-Process -Id $p.Id -ErrorAction SilentlyContinue; Write-Error 'Packaged smoke timed out; inspect PyTRTT debug and hang logs.'; exit 1 }; $p.Refresh(); if ($null -eq $p.ExitCode) { Write-Error 'Packaged smoke exit code unavailable.'; exit 1 }; exit $p.ExitCode"
 if errorlevel 1 exit /b 1
 
 if not defined PYTRTT_BUILD_INSTALLER exit /b 0

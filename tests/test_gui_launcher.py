@@ -116,7 +116,12 @@ def test_windows_packaging_builds_an_installed_app_and_preserves_recovery_data()
     assert "ISCC.exe" in build
     assert "generate_windows_version.py" in build
     assert "/DAppVersion=%PYTRTT_VERSION%" in build
-    assert '"dist\\PyTRTT.exe" --smoke-test' in build
+    assert "'dist\\PyTRTT.exe'" in build
+    assert "'--smoke-test','--debug-log'" in build
+    assert "WaitForExit(180000)" in build
+    assert "Stop-Process -Id $p.Id" in build
+    assert "$null = $p.Handle" in build
+    assert "if ($null -eq $p.ExitCode)" in build
     assert ".VersionInfo.ProductVersion" in archive
     assert '"${applicationName}-v${version}.exe"' in archive
     assert '"${applicationName}-v${version}.${suffix}.exe"' in archive

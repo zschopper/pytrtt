@@ -4,14 +4,37 @@
 
 The scripts and synthetic source tests are implemented. The latest source verification after the 2026-12-01
 language-directory migration passed on Linux and native Windows; see [source-suite results](gui-e2e.md).
-The retained packaged runs below predate that migration. Rebuild both EXEs and record their new hashes before
-testing or making packaged claims about the current layout. A repeated version string does not identify a build.
+Both EXEs were rebuilt from clean commit `6c29f01` after that migration. The isolated preliminary matrix passed;
+see the latest build record below. A repeated version string does not identify a build.
 
 Start with **Build machine preparation**, then run the transferred kit as documented under
 **Automated run on the acceptance VM**. Use preliminary mode on a development machine; do not confirm isolation
 that was not actually established. Review the evidence and complete the manual checklist before release approval.
 Clean-machine acceptance, actual Windows display-setting scaling, shell-dialog/accessibility checks and a full
 release-catalog cycle on an explicitly approved disposable game copy remain pending.
+
+## Post-migration build and preliminary verification
+
+On 2026-12-01, both version `0.2.0` artifacts were rebuilt from clean source commit `6c29f01`:
+
+- Release SHA-256: `FCE95C85FE873BAEAC706BE34A2D2632912BA295E2E056D09FCC9209F899C45C`.
+- Test SHA-256: `55BC6F6E238C60FF6982C17FA4850344B88245E201982AEE379DCE009BBB26C3`.
+- Build record: `release-refresh-20261201-052200-3e6e288a` under the local build-records directory.
+- Evidence: `layout-20261201-053113-e94043ea` under the local E2E-results directory.
+- Transfer kit: `transfer-kit-layout-20261201-053113-e94043ea` under the local PyTRTT user-data directory.
+
+The tracked kit preparation/run helpers passed with these actual EXEs. The isolated release smoke exited zero;
+all eight install/restore stages at Qt factors 100/125/150/200% exited zero. The preliminary evidence validator
+verified distinct processes, restored original bytes, unchanged backups and restored journals. All eight stage
+screenshots were inspected: the primary footer controls were visible without overlap; long result pages scroll.
+Both PyInstaller Analysis inventories contained exactly the 21 catalog-allowlisted translation/font files,
+using the new language directories. No installed games were modified.
+
+The initial direct smoke launched by the build script hung without a window and its exact child process was
+manually stopped. That first attempt is not a pass, even though its parent allowed the build script to continue.
+The subsequent isolated bounded smoke passed. The first hang's cause remains undetermined; retain it as a
+reliability caveat rather than treating the successful matrix as proof it was fixed.
+This new run does not establish offline, Pythonless, clean-machine or manual release acceptance.
 
 ## Historical packaged verification
 
@@ -35,6 +58,13 @@ independence. The offline workflow also passed on 2026-12-01 as recorded below; 
 and a release-catalog cycle remain unverified.
 
 ## Two artifacts, two different claims
+
+The Windows runner retains per-process stdout/stderr under `processes/` and an `events.jsonl` with start,
+exit/timeout, PID and elapsed-time records. GUI debug logs include lifecycle markers; a debug-only Python stack
+watchdog records long-running sessions. The build-script smoke also enables debug logging and has a 180-second
+external timeout. These source changes require rebuilding both EXEs before their in-process diagnostics are available;
+the recorded `6c29f01` binaries above do not contain the new instrumentation.
+See [diagnostic retention](gui-e2e.md#diagnostic-logging-and-retention) before deleting logs or sharing evidence.
 
 The normal `PyTRTT.exe` embeds the release catalog and translation packages. It has no fixture injection switch.
 Its automatic check here is `--smoke-test --debug-log`: load the packaged GUI and actual WebChannel, then exit.
@@ -290,5 +320,6 @@ The Windows version generator now explicitly writes LF endings on every platform
 Full mypy passed 120 source files on Windows and Linux. The full Linux GUI suite passed 26 tests;
 Linux default checks passed 516 tests with 3 native-Windows-only skips and 45 deselections.
 
-The existing packaged artifacts and hashes above belong to the pre-migration source tree. No migrated release EXE
-was built in this step. Rebuild and record fresh hashes before claiming packaged acceptance of the new layout.
+That source-only checkpoint did not rebuild the EXEs. The subsequent
+[post-migration build](#post-migration-build-and-preliminary-verification) provides fresh hashes and preliminary
+packaged evidence for the new layout; it does not extend the earlier offline/isolation claims to those binaries.

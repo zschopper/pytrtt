@@ -61,6 +61,27 @@ Artifacts remain below pytest's temporary directory (shown in failure output): `
 Recovery journals and backups remain inside the fixture. Native crashes include Python fault diagnostics in the log.
 Use `--basetemp PATH` only with a disposable directory: pytest owns and may clear that directory.
 
+## Diagnostic logging and retention
+
+With `--debug-log`, the GUI records lifecycle boundaries (window creation, frontend load/readiness,
+event-loop exit and WebEngine disposal), process IDs and JavaScript console/renderer diagnostics.
+A per-process `hang-<pid>.log` beside the rotating GUI log dumps Python thread stacks every 60 seconds
+until the GUI session returns. This is diagnostic only: a dump does not prove a hang, and cannot explain
+native deadlocks on its own. It does not cover interpreter shutdown after the GUI function returns.
+The rotating GUI log is bounded to one 5 MB current file plus three backups; watchdog files are not rotated.
+
+Keep full diagnostics for failures, interrupted runs and unresolved anomalies, including the first smoke hang.
+For successful development runs, disposable detailed logs may be removed after review if no issue needs them.
+For release-candidate runs, preserve the complete evidence directory, exact artifact hashes, summary, stage reports,
+screenshots and recovery payloads until release acceptance is settled. The current evidence validator also requires
+GUI logs, so deleting them prevents revalidation of that directory. A summary alone is not equivalent evidence.
+No automatic cleanup is performed. Logs can contain local paths and console content; review before sharing.
+
+Instrumentation verification on 2026-12-01: default Linux checks passed 518 tests, with 5 native-Windows-only
+skips and 45 deselections; the full Linux GUI suite passed 26 tests. Native Windows passed the targeted debug
+smoke/watchdog/packaging selection (5 tests) and all 5 kit/process-log tests, including nonzero child exit codes.
+Ruff, formatting, mypy and Markdown passed. The logging changes have not yet been rebuilt into the retained EXEs.
+
 ## Current coverage and remaining work
 
 The executable cases are in `tests/e2e/test_gui_e2e.py`; their child driver is `tests/e2e/runner.py`.
@@ -144,5 +165,8 @@ Mypy passed 120 source files on both platforms. Markdown, Ruff, formatting and `
 Kit preparation and confirmation/hash gates have three additional native PowerShell tests using fake EXE bytes;
 they do not execute applications or establish packaged acceptance.
 
-The previously recorded EXE hashes predate this layout migration. No new EXE was built for the migration;
-source tests do not turn an earlier packaged result into acceptance of a newly built release.
+The first recorded EXE hashes predate this layout migration. Subsequently, both EXEs were rebuilt from clean
+commit `6c29f01`; the isolated preliminary release smoke and all eight packaged stages passed.
+See the [post-migration build record](windows-e2e.md#post-migration-build-and-preliminary-verification)
+for exact hashes, evidence and the unresolved initial direct-smoke hang. Offline/Pythonless isolation was not
+claimed for the new binaries; clean-machine and manual release acceptance remain pending.
