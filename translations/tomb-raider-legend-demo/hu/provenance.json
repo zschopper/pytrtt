@@ -1,4 +1,11 @@
 {
+  "repository_layout_20261201": {
+    "historical_root": "translations/tomb-raider-legend-demo",
+    "artifact_paths": {
+      "assets/fonts/625B0E2D-1e790ceb7b22.raw": "assets/fonts/625B0E2D-1e790ceb7b22.raw",
+      "hu.json": "translation.json"
+    }
+  },
   "build_id": "251815",
   "steam_app_id": 7030,
   "historical_package": "trld.v1.0",

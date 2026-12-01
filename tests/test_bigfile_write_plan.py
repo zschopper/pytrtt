@@ -218,7 +218,7 @@ def test_index_serializer_preserves_every_record_field() -> None:
 def test_copied_anniversary_menu_and_font_have_a_read_only_plan(game_samples: GameSamples) -> None:
     install = game_samples.original
     sample_dir = game_samples.root
-    package_path = Path("translations/tomb-raider-anniversary/hu.json")
+    package_path = Path("translations/tomb-raider-anniversary/hu/translation.json")
     package_dir = package_path.parent
     index_path = install / "bigfile.000"
     game_samples.require(index_path)

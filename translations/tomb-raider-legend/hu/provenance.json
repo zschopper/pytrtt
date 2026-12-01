@@ -1,4 +1,11 @@
 {
+  "repository_layout_20261201": {
+    "historical_root": "translations/tomb-raider-legend",
+    "artifact_paths": {
+      "assets/fonts/625B0E2D-1e790ceb7b22.raw": "assets/fonts/625B0E2D-1e790ceb7b22.raw",
+      "hu.json": "translation.json"
+    }
+  },
   "game_id": "tomb-raider-legend",
   "target_build_id": "251820",
   "translation_source": "Public TRL v1.2 Hungarian translation from the 080423-01 TRTR2 baseline.",

@@ -308,7 +308,7 @@ def test_tra_menu_handler_preserves_pre_refactor_binary_result(game_samples: Gam
 
     original_path = game_samples.require("bigfile.000-entry-2058-FFFFFFE1.bin")
     doc = parse_translation_document(
-        Path("translations/tomb-raider-anniversary/hu.json").read_text(encoding="utf-8")
+        Path("translations/tomb-raider-anniversary/hu/translation.json").read_text(encoding="utf-8")
     )
     assert doc.runtime is not None
     rule = doc.runtime.rule(doc.menu[0].resource_path, "menu")
@@ -356,7 +356,7 @@ def test_tra_extraction_and_all_formats_match_verified_local_copy(
     assert not extracted.skipped_resources
     assert len(extracted.recovery_assets) == 1
     doc = parse_translation_document(
-        Path("translations/tomb-raider-anniversary/hu.json").read_text(encoding="utf-8")
+        Path("translations/tomb-raider-anniversary/hu/translation.json").read_text(encoding="utf-8")
     )
     registry = default_registry()
     original = registry.archive(original_dir, runtime.archive)

@@ -5,14 +5,14 @@ Speaker labels in those transcripts can be uncertain. Confirm them against named
 labels, audio or surrounding exchanges before using a voice note to justify a correction.
 The examples illustrate specific scenes; they are not automatic approval of the corresponding Hungarian wording.
 
-Use the [style rules](translation-audit-style.md) and [glossary](translation-audit-glossary.md). Do not add accents,
+Use the [style rules](style.md) and [glossary](glossary.md). Do not add accents,
 catchphrases, profanity or archaic language merely to make voices more distinctive.
 
 ## Sources and confidence
 
-- `TR`: [English TR transcript](../translations/tomb-raider/story-transcript.en.md).
-- `R`: [English Rise transcript](../translations/rise-of-the-tomb-raider/story-transcript.en.md).
-- `S`: [English Shadow transcript](../translations/shadow-of-the-tomb-raider/story-transcript.en.md).
+- `TR`: [English TR transcript](../../../translations/tomb-raider/story-transcript.en.md).
+- `R`: [English Rise transcript](../../../translations/rise-of-the-tomb-raider/story-transcript.en.md).
+- `S`: [English Shadow transcript](../../../translations/shadow-of-the-tomb-raider/story-transcript.en.md).
 
 Each example below gives a chapter title and an exact English string to search. Paragraphs can move during audit;
 do not identify them by line number alone. All treatment recommendations remain `working`, pending complete-scene review.

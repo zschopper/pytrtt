@@ -3,7 +3,7 @@
   "game_id": "rise-of-the-tomb-raider",
   "build_id": "9575745",
   "filelist": "../pytrtt/resources/filelists/rottr_filelist.txt",
-  "asset_root": "../translations/rise-of-the-tomb-raider",
+  "asset_root": "../translations/rise-of-the-tomb-raider/hu",
   "runtime": {
     "archive": {
       "format": "tiger",

@@ -1,4 +1,11 @@
 {
+  "repository_layout_20261201": {
+    "historical_root": "translations/tomb-raider-anniversary-demo",
+    "artifact_paths": {
+      "assets/fonts/625B0E2D-523d93b4b9ea.raw": "assets/fonts/625B0E2D-523d93b4b9ea.raw",
+      "hu.json": "translation.json"
+    }
+  },
   "game": {
     "name": "Tomb Raider: Anniversary Demo",
     "platform": "PC Steam",

@@ -1,4 +1,16 @@
 {
+  "repository_layout_20261201": {
+    "historical_root": "translations/tomb-raider",
+    "artifact_paths": {
+      "assets/fonts/fonts_ru-hu.bin": "assets/fonts/fonts_ru-hu.bin",
+      "assets/fonts/fonts_un-hu.bin": "assets/fonts/fonts_un-hu.bin",
+      "hu.json": "memory.json",
+      "steam-9573671-hu.json": "steam-9573671.json",
+      "story-transcript.hu.md": "story-transcript.md",
+      "en.json": "../en.json",
+      "story-transcript.en.md": "../story-transcript.en.md"
+    }
+  },
   "game_id": "tomb-raider",
   "target_language": "hu",
   "contextual_language_audit_import_20261125": {

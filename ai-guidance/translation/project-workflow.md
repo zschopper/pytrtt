@@ -16,8 +16,11 @@ do not repeat verified work unless inputs changed. Read `../planning.md` when up
    Store local outputs and samples in separate Git-ignored directories, using optional local guidance for their layout.
    Reconcile counts, empty/skipped resources, source text, and identifiers before translating.
 4. **Translation package.** Load language guidelines, terminology, and QA for prose work.
-   Keep maintained data in `translations/<game>/<language>.json`, required assets in `assets/`, and source evidence
-   in provenance files. Preserve source records and translate in contextual batches; track unresolved/missing entries.
+   Keep maintained data in `translations/<game>/<language>/translation.json` (or an explicit build-specific filename),
+   required assets in that language's `assets/`, and source evidence in its `provenance.json`.
+   Shared English exports remain in the game directory. Shared target-language audit rules belong in
+   `docs/translation-audit/<language>/`; game-specific reports stay next to the package.
+   Preserve source records and translate in contextual batches; track unresolved/missing entries.
    Include validated `metadata.runtime`; `scripts/compile_translation.py` can embed a profile in a legacy document.
    Check current schema and parser behavior before introducing fields; accepted future schema changes are not available yet.
 5. **Verification.** Load translation QA and File Formats guidance. Validate the package and run a read-only dry run

@@ -55,7 +55,9 @@ def test_catalog_is_data_driven_and_contains_anniversary() -> None:
     anniversary = next(game for game in games if game.game_id == "tomb-raider-anniversary")
     assert anniversary.display_name == "Tomb Raider: Anniversary"
     assert anniversary.steam_app_id == "8000"
-    assert anniversary.translation_file == Path("translations/tomb-raider-anniversary/hu.json")
+    assert anniversary.translation_file == Path(
+        "translations/tomb-raider-anniversary/hu/translation.json"
+    )
 
     ids = {game.game_id for game in games}
     assert "tomb-raider-legend-demo" in ids
@@ -64,7 +66,7 @@ def test_catalog_is_data_driven_and_contains_anniversary() -> None:
 
     tomb_raider_2013 = next(game for game in games if game.game_id == "tomb-raider")
     assert tomb_raider_2013.translation_file == Path(
-        "translations/tomb-raider/steam-9573671-hu.json"
+        "translations/tomb-raider/hu/steam-9573671.json"
     )
     assert tomb_raider_2013.epic_catalog_namespace == "caca23a0954f4c1aba1fdd7e277b81e2"
     assert tomb_raider_2013.epic_catalog_item_id == "ff45e0eabd0c48d6950e369c79c26823"

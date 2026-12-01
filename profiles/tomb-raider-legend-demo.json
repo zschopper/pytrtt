@@ -3,7 +3,7 @@
   "game_id": "tomb-raider-legend-demo",
   "build_id": "251815",
   "filelist": "../pytrtt/resources/filelists/trld_filelist.txt",
-  "asset_root": "../translations/tomb-raider-legend-demo",
+  "asset_root": "../translations/tomb-raider-legend-demo/hu",
   "runtime": {
     "archive": {
       "format": "bigfile",

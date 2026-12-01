@@ -1,15 +1,16 @@
 # Reboot trilogy glossary and name decisions
 
 This is an observed working baseline, not an approved global replacement list. Entries below were inspected in
-maintained Hungarian packages. Use the [style rules](translation-audit-style.md) and retain inflection in context.
+maintained Hungarian packages. Use the [style rules](style.md) and retain inflection in context.
 The accompanying generated multilingual name inventory records other languages' actual text and matching evidence.
 
 ## Evidence and status
 
 TR 2013 closure, 2026-11-26: the user accepted all reviewed choices and closed the language audit.
 Earlier provisional labels and unverified gameplay details below are retained as historical reasoning and technical
-caveats, not open audit questions. The [final audit report](tr2013-language-audit.md) and closure provenance supersede
-earlier pending dispositions for the reviewed TR 2013 records; other games' entries keep their own statuses.
+caveats, not open audit questions. The [final audit report](../../../translations/tomb-raider/hu/audit.md) and
+closure provenance supersede earlier pending dispositions for the reviewed TR 2013 records;
+other games' entries keep their own statuses.
 
 `observed` means the spelling occurs in a maintained translation. `conflict` means the inspected examples disagree
 or a shared spelling identifies different things. `pending` requires a context, naming or language decision.
@@ -18,11 +19,11 @@ update this glossary's status and occurrences as decisions are made. Keep reject
 
 Record locators below use these aliases, followed by the exact entry ID. The IDs are not array positions.
 
-- `TR`: [Steam 9573671 package](../translations/tomb-raider/steam-9573671-hu.json), `menu`, hash `7CD333D3`,
+- `TR`: [Steam 9573671 package](../../../translations/tomb-raider/hu/steam-9573671.json), `menu`, hash `7CD333D3`,
   family `jcontent`, locale `4294906113`, path `pc-w\local\locals.bin`.
-- `R`: [Rise 9575745 package](../translations/rise-of-the-tomb-raider/hu.json), `menu`, hash `D33DA77A`,
+- `R`: [Rise 9575745 package](../../../translations/rise-of-the-tomb-raider/hu/translation.json), `menu`, hash `D33DA77A`,
   family `layer00`, locale `4294950913`, path `pcx64-w\local\locals.bin`.
-- `S`: [Shadow 11668867 package](../translations/shadow-of-the-tomb-raider/hu.json), `menu`,
+- `S`: [Shadow 11668867 package](../../../translations/shadow-of-the-tomb-raider/hu/translation.json), `menu`,
   hash `331F339BC3DB8E80`, path `pcx64-w\local\locals.bin`; family/locale inherit package runtime.
 
 These are inspected physical examples, not necessarily the final effective patch layer. Verify each additional copy.

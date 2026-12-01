@@ -1,6 +1,6 @@
 # Source register for the Hungarian audit kit
 
-Checked on 2026-10-28. The rules in [the style guide](translation-audit-style.md) are a project synthesis.
+Checked on 2026-10-28. The rules in [the style guide](style.md) are a project synthesis.
 External guidance supports the process; it does not establish Tomb Raider canon, name translations or engine limits.
 The user's formatting decisions and verified game data remain explicit project constraints.
 

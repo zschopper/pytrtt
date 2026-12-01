@@ -69,7 +69,7 @@ does not establish arbitrary embedded-text or unexamined DLC coverage. Human aut
 structural QA, linguistic proofreading and gameplay checks are separate results. “Needs review” means the current
 assembled package has no documented complete linguistic sign-off.
 
-The [TR 2013 contextual audit imported on 2026-11-25](docs/tr2013-language-audit.md) covers all 19,888 physical
+The [TR 2013 contextual audit imported on 2026-11-25](translations/tomb-raider/hu/audit.md) covers all 19,888 physical
 records in the Steam `9573671` package and was closed with user acceptance on 2026-11-26, with no open language-audit
 questions. Exact runtime bindings remain documented technical caveats, not pending review decisions.
 The revised wording has not received a new archive roundtrip or in-game display test.
@@ -91,7 +91,7 @@ means necessity is unknown, not that replacement is unnecessary. Shared
 technical or contextual caveats for each title; it does not replace the executable technical profiles.
 
 Temple of Osiris terminology is recorded in its
-[translation provenance](translations/lara-croft-and-the-temple-of-osiris/provenance.json). Other binary assets,
+[translation provenance](translations/lara-croft-and-the-temple-of-osiris/hu/provenance.json). Other binary assets,
 such as localized interface textures, have no established complete localization inventory. The font results below
 do not imply that all non-text assets have been checked.
 
@@ -111,7 +111,8 @@ Steam build: `251815`. **Status:** 🟢 Supported; game appearance user-verified
 | Binary localization | 🟢 Replacement ready; setup accents user-verified |
 | Game-specific guidance | 🟢 [Legend Demo guidance](docs/GAME_TRANSLATION_GUIDE.md#tomb-raider-legend-demo) |
 
-The [Hungarian package](translations/tomb-raider-legend-demo/hu.json) covers interface text, subtitles and font replacement.
+The [Hungarian package](translations/tomb-raider-legend-demo/hu/translation.json) covers interface text,
+subtitles and font replacement.
 The user confirmed the corrected setup accents with Hungarian selected as the Windows language for non-Unicode
 programs.
 
@@ -137,7 +138,7 @@ Steam build: `251820`. **Status:** 🟢 Supported; game appearance user-verified
 | Binary localization | 🟢 Replacement ready in supported package |
 | Game-specific guidance | 🟢 [Legend guidance](docs/GAME_TRANSLATION_GUIDE.md#tomb-raider-legend) |
 
-The [Hungarian package](translations/tomb-raider-legend/hu.json) covers interface text, subtitles and a replacement
+The [Hungarian package](translations/tomb-raider-legend/hu/translation.json) covers interface text, subtitles and a replacement
 font for the supported build.
 
 The user confirmed on 2026-10-19 that the Hungarian version works correctly and that the original translation
@@ -162,7 +163,8 @@ Steam build: `842717`. **Status:** 🟢 Supported; Hungarian installation user-v
 | Binary localization | 🟢 Replacement verified; Steam original restored |
 | Game-specific guidance | 🟢 [Anniversary guidance](docs/GAME_TRANSLATION_GUIDE.md#tomb-raider-anniversary) |
 
-The [Hungarian package](translations/tomb-raider-anniversary/hu.json) covers interface text, subtitles and font replacement.
+The [Hungarian package](translations/tomb-raider-anniversary/hu/translation.json) covers interface text,
+subtitles and font replacement.
 Full copy installation/restoration and a native Windows transaction smoke test passed; the installed Hungarian
 package was user-verified before restoration to English.
 
@@ -170,7 +172,7 @@ The user confirmed on 2026-10-19 that the Hungarian version works correctly and 
 was manually proofread. This confirmation applies to the Hungarian package.
 
 **Remaining:** validate release packaging. The separate
-[Brazilian Portuguese draft](translations/tomb-raider-anniversary/pt-BR.json) still needs language review and
+[Brazilian Portuguese draft](translations/tomb-raider-anniversary/pt-BR/translation.json) still needs language review and
 in-game testing.
 
 ### Tomb Raider: Anniversary Demo
@@ -189,7 +191,7 @@ Steam build: `251873`. **Status:** 🟢 Supported; installation/restoration and 
 | Binary localization | 🟢 Game/font and English ASCII error dialogs user-verified |
 | Game-specific guidance | 🟢 [Anniversary Demo guidance](docs/GAME_TRANSLATION_GUIDE.md#tomb-raider-anniversary-demo) |
 
-The [Hungarian package](translations/tomb-raider-anniversary-demo/hu.json) covers 1001 interface records,
+The [Hungarian package](translations/tomb-raider-anniversary-demo/hu/translation.json) covers 1001 interface records,
 73 subtitle records in 62 resources, and the replacement font. The historical `trad.v1.0` filelist was verified
 against this build; the maintained full Anniversary translation supplies the matching Hungarian text.
 The user verified accented Hungarian characters in the game and ordinary setup screens on 2026-10-22, then found
@@ -238,7 +240,7 @@ Steam build: `251883`. **Status:** 🟡 Experimental; Steam restored to English.
 | Binary localization | 🟡 Identified; Steam port pending |
 | Game-specific guidance | 🟢 [Underworld guidance](docs/GAME_TRANSLATION_GUIDE.md#tomb-raider-underworld) |
 
-The [Hungarian package](translations/tomb-raider-underworld/hu.json) uses the official Hungarian edition as its
+The [Hungarian package](translations/tomb-raider-underworld/hu/translation.json) uses the official Hungarian edition as its
 reference. All 2,895 interface records and 863 subtitle records were read back after Steam installation; installation and
 repeated restoration were verified on a copy. The user reported boxes instead of Hungarian double-acute letters. The
 installed font matches the original Steam font: its 205-entry character table lacks all four `ŐőŰű` glyphs. The
@@ -247,7 +249,7 @@ Steam's.
 
 **Remaining:** implement and verify compatible replacement of both font resources, then test interface text,
 subtitles and accents. No font replacement has been applied. See the
-[provenance](translations/tomb-raider-underworld/provenance.json).
+[provenance](translations/tomb-raider-underworld/hu/provenance.json).
 
 ### Lara Croft and the Guardian of Light
 
@@ -265,7 +267,8 @@ Steam build: `11395`. **Status:** 🟡 Experimental; Steam restored to English.
 | Binary localization | 🟡 Double-acute font verified by readback; original restored; game check pending |
 | Game-specific guidance | 🟢 [Guardian guide](docs/GAME_TRANSLATION_GUIDE.md#lara-croft-and-the-guardian-of-light) |
 
-The [Hungarian package](translations/lara-croft-and-the-guardian-of-light/hu.json) covers 8,214 interface records across
+The [Hungarian package](translations/lara-croft-and-the-guardian-of-light/hu/translation.json) covers
+8,214 interface records across
 eight physical layers and 283 subtitle records, including the five installed DLC packs. It imports the historical
 Hungarian translation and adds 115 previously unmatched unique strings. Full copy installation/readback and repeated
 byte-exact restoration passed; Steam installation/readback also passed. The package retains the historical `ő/ű/Ő/Ű
@@ -277,7 +280,7 @@ passed; in-game appearance of this new font still needs a Windows check.
 
 **Remaining:** verify the new double-acute glyphs in interface text and subtitles, DLC-specific text and line wrapping.
 See the
-[provenance](translations/lara-croft-and-the-guardian-of-light/provenance.json).
+[provenance](translations/lara-croft-and-the-guardian-of-light/hu/provenance.json).
 
 ### Tomb Raider (2013)
 
@@ -295,7 +298,7 @@ Steam build: `9573671`. **Status:** 🟡 Experimental; font appearance verified.
 | Binary localization | 🟢 Packaged and observed glyphs verified; Steam original restored |
 | Game-specific guidance | 🟢 [Tomb Raider (2013) guidance](docs/GAME_TRANSLATION_GUIDE.md#tomb-raider-2013) |
 
-The [build-specific Hungarian package](translations/tomb-raider/steam-9573671-hu.json) contains 19,888 bound records,
+The [build-specific Hungarian package](translations/tomb-raider/hu/steam-9573671.json) contains 19,888 bound records,
 including 33 additions for this build; 15 empty source records remain untranslated. Its font supplement and archive
 changes passed copy-based installation and restoration checks. The user reviewed the new translated batch in game on
 2026-10-22 and reported that it looked good. This confirms the reviewed text's appearance, not a complete linguistic
@@ -306,11 +309,11 @@ double-acute-to-circumflex substitutions for interface text and subtitles. The u
 installation on 2026-10-26, then successful GUI restoration and renewed translation availability. This confirms the
 observed screens, not every font consumer or subtitle scene.
 
-**Language audit:** closed; see the [final report](docs/tr2013-language-audit.md).
+**Language audit:** closed; see the [final report](translations/tomb-raider/hu/audit.md).
 **Separate technical verification:** broaden screen/line-wrapping coverage for the revised package.
 The 15 empty unmatched source records are tracked separately from
 untranslated text. See the
-[provenance and verification limits](translations/tomb-raider/provenance.json).
+[provenance and verification limits](translations/tomb-raider/hu/provenance.json).
 
 ### Lara Croft and the Temple of Osiris
 
@@ -330,7 +333,7 @@ Steam build: `477027`. **Status:** 🟡 Hungarian text and accents verified; Ste
 
 The [English source export](translations/lara-croft-and-the-temple-of-osiris/en.json) contains 1,744 interface records
 and 1,338 subtitles from the selected base and update archives. The
-[first Hungarian draft](translations/lara-croft-and-the-temple-of-osiris/hu.json) covers all 3,082 records, using
+[first Hungarian draft](translations/lara-croft-and-the-temple-of-osiris/hu/translation.json) covers all 3,082 records, using
 the existing Hungarian translations as references. Source identities, placeholders, markup and line breaks pass QA.
 On 2026-10-18 the full draft passed copy installation, readback of all 3,082 records and two byte-exact restorations.
 The writer preserves original archive data and appends translated resources, updating their index entries.
@@ -354,7 +357,7 @@ endpoint, so we treat the notice as server-delivered rather than part of the loc
 endpoint response and its direct link to this exact notice have not been verified.
 
 **Remaining:** proofread the installed draft and broaden gameplay and line-wrapping checks. See the
-[extraction and filename provenance](translations/lara-croft-and-the-temple-of-osiris/provenance.json). This result
+[extraction and filename provenance](translations/lara-croft-and-the-temple-of-osiris/hu/provenance.json). This result
 does not establish support for Rise's related archive version.
 
 ### Rise of the Tomb Raider
@@ -373,10 +376,10 @@ Steam build: `9575745`. **Status:** 🟡 Complete Hungarian text draft; independ
 | Binary localization | 🟡 Native-style `ŐőŰű` font candidate included; in-game appearance not yet verified |
 | Game-specific guidance | 🟢 [Rise guidance](docs/GAME_TRANSLATION_GUIDE.md#rise-of-the-tomb-raider) |
 
-[Translation JSON](translations/rise-of-the-tomb-raider/hu.json),
+[Translation JSON](translations/rise-of-the-tomb-raider/hu/translation.json),
 [English source snapshot](translations/rise-of-the-tomb-raider/en.json),
 [profile](profiles/rise-of-the-tomb-raider.json),
-[provenance](translations/rise-of-the-tomb-raider/provenance.json).
+[provenance](translations/rise-of-the-tomb-raider/hu/provenance.json).
 
 All extracted nonblank records have translations. The 633 remaining null fields have blank sources;
 205 source-equal subtitle fields intentionally retain names, nonverbal sounds, Greek prayers or fictional language.
@@ -441,7 +444,7 @@ Steam build: `3668420`. **Status:** 🟡 Hungarian game test passed; Steam now E
 | Binary localization | 🟡 Existing assets retained; installed Hungarian appearance user-verified |
 | Game-specific guidance | 🟢 [Shadow Trial guidance](docs/GAME_TRANSLATION_GUIDE.md#shadow-of-the-tomb-raider-trial) |
 
-The [Hungarian translation](translations/shadow-of-the-tomb-raider-trial/hu.json) reuses the full-game translation
+The [Hungarian translation](translations/shadow-of-the-tomb-raider-trial/hu/translation.json) reuses the full-game translation
 through stable keys and source comparisons, with Trial-specific differences translated or explicitly accepted.
 The earlier package passed a Steam game test on 2026-10-18. The subsequent 77-record completion/reconciliation
 retains the Trial's timing markers; records without Trial markers remain unmarked, except the user-approved
@@ -452,7 +455,7 @@ backup and maintained package remained unchanged. This does not verify the new w
 
 **Remaining:** review wording and formatting, establish complete text coverage beyond the selected keyed table, and
 broaden gameplay checks. See the
-[import report](translations/shadow-of-the-tomb-raider-trial/provenance.json).
+[import report](translations/shadow-of-the-tomb-raider-trial/hu/provenance.json).
 
 ### Shadow of the Tomb Raider
 
@@ -470,12 +473,12 @@ Steam build: `11668867`. **Status:** 🟡 Hungarian import draft.
 | Binary localization | 🔴 No replacement; glyph/markup review pending |
 | Game-specific guidance | 🟢 [Shadow guidance](docs/GAME_TRANSLATION_GUIDE.md#shadow-of-the-tomb-raider) |
 
-The [Hungarian draft](translations/shadow-of-the-tomb-raider/hu.json) matches all 38,234 populated source records in
-the examined text table.
+The [Hungarian draft](translations/shadow-of-the-tomb-raider/hu/translation.json) matches all 38,234 populated
+source records in the examined text table.
 
 **Remaining:** review translation quality and differences in timing markers, font markup
 and private-use glyphs; establish complete game/DLC text coverage and verify writing, restoration and in-game
-behavior. See the [extraction/import provenance](translations/shadow-of-the-tomb-raider/provenance.json).
+behavior. See the [extraction/import provenance](translations/shadow-of-the-tomb-raider/hu/provenance.json).
 
 The application provides both a command-line client and a four-step PySide6/Qt WebEngine graphical wizard when run
 from source. The repository also contains a filtered PyInstaller one-file build, an Inno Setup installer definition
@@ -585,7 +588,7 @@ This example uses the configured Anniversary installation and bundled Hungarian 
 
 ```bat
 py -3.13 -m pytrtt ^
-  --translation-file translations/tomb-raider-anniversary/hu.json --ui-language en
+  --translation-file translations/tomb-raider-anniversary/hu/translation.json --ui-language en
 ```
 
 The default action is a dry run: it reports the planned resource changes, recovery data size and
@@ -609,7 +612,7 @@ Use `--transaction-dir` to choose a different, new transaction directory:
 
 ```bat
 py -3.13 -m pytrtt ^
-  --translation-file translations/tomb-raider-anniversary/hu.json ^
+  --translation-file translations/tomb-raider-anniversary/hu/translation.json ^
   --apply --transaction-dir work/transactions/tra/my-install
 ```
 
@@ -633,7 +636,7 @@ translation; automatic detection of an already installed package is still planne
 With Python 3.13 or 3.14 available, use the same CLI arguments with your interpreter instead of `py -3.13`:
 
 ```bash
-python3.13 -m pytrtt --translation-file translations/tomb-raider-anniversary/hu.json --ui-language en
+python3.13 -m pytrtt --translation-file translations/tomb-raider-anniversary/hu/translation.json --ui-language en
 ```
 
 For a new checkout, create the configuration with `cp -n pytrtt.local.example.toml pytrtt.local.toml`
@@ -644,6 +647,10 @@ These source-usage examples match the current CLI. The Windows commands have not
 of this documentation update; native Windows application verification remains separate from Linux/WSL checks.
 
 ## Development and testing
+
+Maintained packages, fonts, provenance and language-specific audit results use
+[per-language directories](translations/README.md). English source exports remain shared per game.
+The [audit entry point](docs/translation-audit.md) separates common review requirements from target-language rules.
 
 The supplied setup and check scripts target **x86-64 Linux/WSL** and require Bash, Git, curl and network
 access for setup. They install project-local Python and locked tools without changing the system interpreter

@@ -161,8 +161,8 @@ def test_64_bit_resource_hash_requires_schema_version_seven() -> None:
 @pytest.mark.parametrize(
     "relative_path",
     [
-        "translations/shadow-of-the-tomb-raider/hu.json",
-        "translations/shadow-of-the-tomb-raider-trial/hu.json",
+        "translations/shadow-of-the-tomb-raider/hu/translation.json",
+        "translations/shadow-of-the-tomb-raider-trial/hu/translation.json",
     ],
 )
 def test_shadow_packages_use_the_common_translation_document_format(

@@ -1,4 +1,13 @@
 {
+  "repository_layout_20261201": {
+    "historical_root": "translations/shadow-of-the-tomb-raider",
+    "artifact_paths": {
+      "hu.json": "translation.json",
+      "story-transcript.hu.md": "story-transcript.md",
+      "en.json": "../en.json",
+      "story-transcript.en.md": "../story-transcript.en.md"
+    }
+  },
   "game_id": "shadow-of-the-tomb-raider",
   "steam_app_id": "750920",
   "steam_build_id": "11668867",

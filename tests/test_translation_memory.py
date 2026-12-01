@@ -79,7 +79,7 @@ def test_legacy_context_is_preserved_without_becoming_record_identity() -> None:
 
 
 def test_maintained_reboot_import_is_explicitly_a_memory() -> None:
-    path = Path(__file__).resolve().parents[1] / "translations/tomb-raider/hu.json"
+    path = Path(__file__).resolve().parents[1] / "translations/tomb-raider/hu/memory.json"
     memory = parse_translation_document(path.read_text(encoding="utf-8"))
     assert memory.entry_identity == "source_text"
     assert memory.runtime is None

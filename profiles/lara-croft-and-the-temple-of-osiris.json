@@ -3,7 +3,7 @@
   "game_id": "lara-croft-and-the-temple-of-osiris",
   "build_id": "477027",
   "filelist": "../pytrtt/resources/filelists/lctoo_filelist.txt",
-  "asset_root": "../translations/lara-croft-and-the-temple-of-osiris",
+  "asset_root": "../translations/lara-croft-and-the-temple-of-osiris/hu",
   "runtime": {
     "archive": {
       "format": "tiger",

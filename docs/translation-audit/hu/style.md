@@ -1,7 +1,7 @@
 # Hungarian style rules for the reboot trilogy audit
 
-Use with the [audit prompt](translation-audit-prompt.md), [glossary](translation-audit-glossary.md),
-[voice notes](translation-audit-voices.md) and [source register](translation-audit-sources.md).
+Use with the [audit prompt](prompt.md), [glossary](glossary.md),
+[voice notes](voices.md) and [source register](sources.md).
 These are project working rules for Hungarian subtitles and interface text; they do not certify existing translations.
 
 ## Order of evidence
@@ -69,7 +69,7 @@ If safe Hungarian agreement cannot be expressed, log the limitation and propose 
 
 ## Names and terminology
 
-Use the [glossary](translation-audit-glossary.md) with a referent and context, not as a search-and-replace dictionary.
+Use the [glossary](glossary.md) with a referent and context, not as a search-and-replace dictionary.
 The same English spelling may identify a person, object, vessel, game mode or ordinary concept.
 Include how other languages treat names: retained English form, inflected form, transliteration, localized form,
 or unresolved. Compare verified matching records and preserve the language and archive identities used as evidence.

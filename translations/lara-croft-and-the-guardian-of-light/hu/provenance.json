@@ -1,4 +1,12 @@
 {
+  "repository_layout_20261201": {
+    "historical_root": "translations/lara-croft-and-the-guardian-of-light",
+    "artifact_paths": {
+      "assets/fonts/generalbank-patch-hu.cdrm": "assets/fonts/generalbank-patch-hu.cdrm",
+      "hu-memory.json": "memory.json",
+      "hu.json": "translation.json"
+    }
+  },
   "game_id": "lara-croft-and-the-guardian-of-light",
   "steam_build_id": "11395",
   "steam_app_id": "35130",

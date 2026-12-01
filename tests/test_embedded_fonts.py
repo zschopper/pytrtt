@@ -213,8 +213,8 @@ def test_invalid_compressed_font_chunks_fail(flags: int, packed: int, data: byte
 def test_maintained_fonts_match_verified_assets() -> None:
     import hashlib
 
-    package = Path(__file__).resolve().parents[1] / "translations/tomb-raider"
-    doc = parse_translation_document((package / "hu.json").read_text(encoding="utf-8"))
+    package = Path(__file__).resolve().parents[1] / "translations/tomb-raider/hu"
+    doc = parse_translation_document((package / "memory.json").read_text(encoding="utf-8"))
     provenance = json.loads((package / "provenance.json").read_text(encoding="utf-8"))
     descriptions = {font["embedded_id"]: font for font in provenance["font_assets"]["files"]}
     expected = {
@@ -236,8 +236,8 @@ def test_maintained_fonts_match_verified_assets() -> None:
 
 
 def test_maintained_hungarian_interface_and_subtitles_use_unicode() -> None:
-    package = Path(__file__).resolve().parents[1] / "translations/tomb-raider"
-    for name in ("hu.json", "steam-9573671-hu.json"):
+    package = Path(__file__).resolve().parents[1] / "translations/tomb-raider/hu"
+    for name in ("memory.json", "steam-9573671.json"):
         doc = parse_translation_document((package / name).read_text(encoding="utf-8"))
         affected = [
             entry
@@ -264,7 +264,7 @@ def test_maintained_hungarian_interface_and_subtitles_use_unicode() -> None:
 
 
 def test_maintained_unicode_glyphs_reuse_the_verified_hungarian_shapes() -> None:
-    package = Path(__file__).resolve().parents[1] / "translations/tomb-raider"
+    package = Path(__file__).resolve().parents[1] / "translations/tomb-raider/hu"
     aliases = {ord(a): ord(b) for a, b in zip("ŐőŰű", "ÔôÛû", strict=True)}
     extended = 0
     for path in (package / "assets/fonts").glob("*.bin"):

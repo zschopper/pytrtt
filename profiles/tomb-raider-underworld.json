@@ -3,7 +3,7 @@
   "game_id": "tomb-raider-underworld",
   "build_id": "251883",
   "filelist": "../pytrtt/resources/filelists/tru_filelist.txt",
-  "asset_root": "../translations/tomb-raider-underworld",
+  "asset_root": "../translations/tomb-raider-underworld/hu",
   "runtime": {
     "archive": {
       "format": "bigfile",

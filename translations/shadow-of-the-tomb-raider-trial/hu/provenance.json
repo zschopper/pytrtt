@@ -1,4 +1,12 @@
 {
+  "repository_layout_20261201": {
+    "historical_root": "translations/shadow-of-the-tomb-raider-trial",
+    "artifact_paths": {
+      "hu.json": "translation.json",
+      "en.json": "../en.json",
+      "menu-candidates-en.json": "../menu-candidates-en.json"
+    }
+  },
   "game_id": "shadow-of-the-tomb-raider-trial",
   "target_build_id": "3668420",
   "target_language": "hu",

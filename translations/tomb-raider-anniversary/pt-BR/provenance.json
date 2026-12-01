@@ -1,4 +1,10 @@
 {
+  "repository_layout_20261201": {
+    "historical_root": "translations/tomb-raider-anniversary",
+    "artifact_paths": {
+      "pt-BR.json": "translation.json"
+    }
+  },
   "game_id": "tomb-raider-anniversary",
   "build_id": "842717",
   "source_language": "en",

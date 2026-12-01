@@ -3,7 +3,7 @@
   "game_id": "tomb-raider-legend",
   "build_id": "251820",
   "filelist": "../pytrtt/resources/filelists/trl_filelist.txt",
-  "asset_root": "../translations/tomb-raider-legend",
+  "asset_root": "../translations/tomb-raider-legend/hu",
   "runtime": {
     "archive": {
       "format": "bigfile",

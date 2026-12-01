@@ -1,4 +1,12 @@
 {
+  "repository_layout_20261201": {
+    "historical_root": "translations/tomb-raider-underworld",
+    "artifact_paths": {
+      "en-to-hu-subtitles.json": "subtitles-memory.json",
+      "hu-source.json": "source-memory.json",
+      "hu.json": "translation.json"
+    }
+  },
   "source_kind": "Official Hungarian edition according to user; Central European language slots independently observed.",
   "build_id": "official-hu-2008",
   "build_id_kind": "local reference label; not a verified Steam build ID",

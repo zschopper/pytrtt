@@ -47,15 +47,20 @@ py -3.13 scripts\extract_strings.py ^
 Replace `es` with your language code. Use a fresh output directory outside the game folder; the extractor
 refuses to overwrite files. It creates a JSON file containing the source strings and technical settings, plus
 an extraction report and any required local font/recovery files. Copy the generated JSON into
-`translations/<game-id>/<language-code>.json`, for example `translations/tomb-raider-anniversary/es.json`.
+`translations/<game-id>/<language-code>/translation.json`, for example
+`translations/tomb-raider-anniversary/es/translation.json`. Keep required assets and provenance in that language
+directory; font paths remain relative to the JSON. See the [complete layout](../translations/README.md).
 
 For another supported game, use its profile, exact build ID, installation path, and a matching output
 directory. Do not edit the profile or runtime settings unless you are working with a maintainer.
 
 ## 3. Translate the JSON
 
+Use the [shared audit entry point](translation-audit.md) for language-independent review requirements.
+Target-language terminology and style rules must not be inherited automatically from another language.
+
 For the final Hungarian review of TR 2013, Rise and Shadow, use the
-[portable contextual audit kit](translation-audit.md) and its reusable prompt. It covers multilingual reference
+[portable contextual audit kit](translation-audit/hu/README.md) and its reusable prompt. It covers multilingual reference
 extraction, connected dialogue, subtitle length, formatting preservation and transcript/package reconciliation.
 
 The content categories are **Interface** (Hungarian: **Felhasználói felület**) and **Subtitles**
@@ -130,7 +135,7 @@ extract the exact build and bind the memory to those records, for example:
 
 ```bash
 bash scripts/dev.sh run --locked python scripts/bind_translation_memory.py \
-  --memory translations/tomb-raider/hu.json \
+  --memory translations/tomb-raider/hu/memory.json \
   --extracted work/runs/example/extracted.json \
   --output work/runs/example/bound.json
 ```

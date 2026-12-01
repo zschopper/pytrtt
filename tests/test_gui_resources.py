@@ -7,7 +7,7 @@ from pytrtt.gui_resources import application_resource_root, gui_resource, is_pac
 
 def test_application_resource_root_contains_translation_packages() -> None:
     root = application_resource_root()
-    assert (root / "translations/tomb-raider/hu.json").is_file()
+    assert (root / "translations/tomb-raider/hu/memory.json").is_file()
     assert (root / "pytrtt/resources/gui/index.html").is_file()
 
 

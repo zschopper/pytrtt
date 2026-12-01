@@ -1,4 +1,13 @@
 {
+  "repository_layout_20261201": {
+    "historical_root": "translations/lara-croft-and-the-temple-of-osiris",
+    "artifact_paths": {
+      "assets/fonts/fontuniversal-2473-hu.bin": "assets/fonts/fontuniversal-2473-hu.bin",
+      "assets/fonts/fontuniversal-2474-hu.bin": "assets/fonts/fontuniversal-2474-hu.bin",
+      "hu.json": "translation.json",
+      "en.json": "../en.json"
+    }
+  },
   "game_id": "lara-croft-and-the-temple-of-osiris",
   "steam_app_id": "289690",
   "steam_build_id": "477027",

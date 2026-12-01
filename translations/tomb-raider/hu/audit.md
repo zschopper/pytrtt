@@ -10,15 +10,15 @@ The source progress ledger is dated 2026-11-09 and ends with batch `tr2013-239`.
 
 ## Imported material
 
-- [Bound Steam 9573671 Hungarian package](../translations/tomb-raider/steam-9573671-hu.json).
-- [Hungarian story transcript](../translations/tomb-raider/story-transcript.hu.md), including editorial context notes.
-- [English working transcript](../translations/tomb-raider/story-transcript.en.md), including reviewed editorial changes.
-- [Contextual glossary and accepted decisions](translation-audit-glossary.md).
-- [Import provenance and file hashes](../translations/tomb-raider/provenance.json).
+- [Bound Steam 9573671 Hungarian package](steam-9573671.json).
+- [Hungarian story transcript](story-transcript.md), including editorial context notes.
+- [English working transcript](../story-transcript.en.md), including reviewed editorial changes.
+- [Contextual glossary and accepted decisions](../../../docs/translation-audit/hu/glossary.md).
+- [Import provenance and file hashes](provenance.json).
 
 The imported package changed 3,319 interface translations and 869 subtitle translations against the baseline.
 All other package fields, including English source text, resource/entry identities, runtime settings and fonts,
-are unchanged. The historical `translations/tomb-raider/hu.json` translation memory is retained as historical data.
+are unchanged. The historical `translations/tomb-raider/hu/memory.json` translation memory is retained as historical data.
 Rise and Shadow translations are outside this import.
 
 Repository Markdown checks required escaping five angle-bracket stage directions in the English transcript and
@@ -47,7 +47,7 @@ At import, these context questions were open:
 | Stalker | 12 |
 
 Follow-up, 2026-11-25: the user approved **embervadász** for the three Stalker titles, applied to all 12 physical
-records. See the [accepted glossary decision](translation-audit-glossary.md#accepted-role-name-embervadász).
+records. See the [accepted glossary decision](../../../docs/translation-audit/hu/glossary.md#accepted-role-name-embervadász).
 This closes the naming question; the historical source counts above remain unchanged. Fourteen other physical
 record cases and seven transcript bindings were outside this naming decision and were addressed in subsequent
 user decisions below. No new in-game display verification is claimed.

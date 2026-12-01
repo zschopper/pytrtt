@@ -17,12 +17,14 @@ from tests.game_samples import GameSamples
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = ROOT / "profiles/tomb-raider-anniversary-demo.json"
-PACKAGE = ROOT / "translations/tomb-raider-anniversary-demo"
+PACKAGE = ROOT / "translations/tomb-raider-anniversary-demo/hu"
 
 
 def test_anniversary_demo_package_is_complete_and_self_consistent() -> None:
     profile = load_profile(PROFILE)
-    document = parse_translation_document((PACKAGE / "hu.json").read_text(encoding="utf-8"))
+    document = parse_translation_document(
+        (PACKAGE / "translation.json").read_text(encoding="utf-8")
+    )
     assert profile.game_id == document.metadata.game_id == "tomb-raider-anniversary-demo"
     assert profile.build_id == document.metadata.build_id == "251873"
     assert document.runtime == profile.settings("hu")
@@ -59,7 +61,7 @@ def test_anniversary_demo_package_is_complete_and_self_consistent() -> None:
     provenance = json.loads((PACKAGE / "provenance.json").read_text(encoding="utf-8"))
     assert (
         provenance["package"]["translation_sha256"]
-        == hashlib.sha256((PACKAGE / "hu.json").read_bytes()).hexdigest()
+        == hashlib.sha256((PACKAGE / "translation.json").read_bytes()).hexdigest()
     )
 
 
@@ -76,7 +78,9 @@ def test_anniversary_demo_extraction_matches_packaged_sources(
         profile.settings("hu"),
         parse_filelist(profile.filelist.read_text(encoding="utf-8")),
     )
-    packaged = parse_translation_document((PACKAGE / "hu.json").read_text(encoding="utf-8"))
+    packaged = parse_translation_document(
+        (PACKAGE / "translation.json").read_text(encoding="utf-8")
+    )
     for extracted, translated in (
         (result.document.menu, packaged.menu),
         (result.document.subtitles, packaged.subtitles),

@@ -1,4 +1,11 @@
 {
+  "repository_layout_20261201": {
+    "historical_root": "translations/tomb-raider-anniversary",
+    "artifact_paths": {
+      "assets/fonts/625B0E2D-523d93b4b9ea.raw": "assets/fonts/625B0E2D-523d93b4b9ea.raw",
+      "hu.json": "translation.json"
+    }
+  },
   "build_id": "842717",
   "menu_entries": 1419,
   "subtitle_resources": 283,

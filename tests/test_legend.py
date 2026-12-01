@@ -15,8 +15,8 @@ from tests.game_samples import GameSamples
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = ROOT / "profiles/tomb-raider-legend.json"
-PACKAGE = ROOT / "translations/tomb-raider-legend"
-DOCUMENT_PATH = PACKAGE / "hu.json"
+PACKAGE = ROOT / "translations/tomb-raider-legend/hu"
+DOCUMENT_PATH = PACKAGE / "translation.json"
 
 
 def test_legend_hungarian_package_is_complete_for_the_verified_build() -> None:

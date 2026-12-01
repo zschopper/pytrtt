@@ -3,7 +3,7 @@
   "game_id": "tomb-raider-anniversary-demo",
   "build_id": "251873",
   "filelist": "../pytrtt/resources/filelists/trad_filelist.txt",
-  "asset_root": "../translations/tomb-raider-anniversary-demo",
+  "asset_root": "../translations/tomb-raider-anniversary-demo/hu",
   "runtime": {
     "archive": {
       "format": "bigfile",

@@ -1,10 +1,10 @@
 # Contextual Hungarian audit prompt
 
-Use this document as the working prompt after reading [the audit kit](translation-audit.md).
+Use this document as the working prompt after reading [the audit kit](README.md).
 Communicate findings and progress in Hungarian. Keep repository guidance and code in English.
 
-Read the [Hungarian style rules](translation-audit-style.md), [working glossary](translation-audit-glossary.md),
-[character voice notes](translation-audit-voices.md) and [source register](translation-audit-sources.md).
+Read the [Hungarian style rules](style.md), [working glossary](glossary.md),
+[character voice notes](voices.md) and [source register](sources.md).
 Use the included multilingual name-retention inventory as supporting evidence for name decisions.
 Observed spellings, automatically matched names and working voice interpretations are not approved corrections.
 The standalone bundle includes the inputs and a baseline/diff tool; Git and a repository clone are optional.

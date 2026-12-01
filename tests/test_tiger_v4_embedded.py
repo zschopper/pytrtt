@@ -89,9 +89,9 @@ def test_maintained_lctoo_fonts_match_package_hashes() -> None:
     import json
 
     package = (
-        Path(__file__).resolve().parents[1] / "translations/lara-croft-and-the-temple-of-osiris"
+        Path(__file__).resolve().parents[1] / "translations/lara-croft-and-the-temple-of-osiris/hu"
     )
-    document = json.loads((package / "hu.json").read_text(encoding="utf-8"))
+    document = json.loads((package / "translation.json").read_text(encoding="utf-8"))
     assert document["metadata"]["runtime"]["character_substitutions"] == {}
     assert {font["embedded_id"] for font in document["fonts"]} == {2473, 2474}
     for font in document["fonts"]:

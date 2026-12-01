@@ -11,11 +11,11 @@ TRANSLATIONS = Path(__file__).resolve().parents[1] / "translations"
 
 
 def test_tr2013_imported_audit_preserves_package_identity_and_reviewed_files() -> None:
-    directory = TRANSLATIONS / "tomb-raider"
+    directory = TRANSLATIONS / "tomb-raider" / "hu"
     evidence = json.loads((directory / "provenance.json").read_text(encoding="utf-8"))[
         "contextual_language_audit_import_20261125"
     ]
-    raw = (directory / evidence["package"]).read_bytes()
+    raw = (directory / "steam-9573671.json").read_bytes()
     latest = json.loads((directory / "provenance.json").read_text(encoding="utf-8"))[
         "stalker_name_decision_20261125"
     ]
@@ -46,7 +46,10 @@ def test_tr2013_imported_audit_preserves_package_identity_and_reviewed_files() -
         == (evidence["identity_without_translations_sha256"])
     )
     for name, expected in closure["transcripts"].items():
-        assert hashlib.sha256((directory / name).read_bytes()).hexdigest() == expected
+        current_name = json.loads((directory / "provenance.json").read_text(encoding="utf-8"))[
+            "repository_layout_20261201"
+        ]["artifact_paths"][name]
+        assert hashlib.sha256((directory / current_name).read_bytes()).hexdigest() == expected
     matches = [e for r in document.menu for e in r.entries if e.source in latest["translations"]]
     assert len(matches) == latest["changed_records"] == 12
     assert all(e.translation == latest["translations"][e.source] for e in matches)
@@ -79,9 +82,11 @@ def test_tr2013_imported_audit_preserves_package_identity_and_reviewed_files() -
 
 
 def test_rise_preserves_original_source_records() -> None:
-    directory = TRANSLATIONS / "rise-of-the-tomb-raider"
-    source = parse_translation_document((directory / "en.json").read_text(encoding="utf-8"))
-    translated = parse_translation_document((directory / "hu.json").read_text(encoding="utf-8"))
+    directory = TRANSLATIONS / "rise-of-the-tomb-raider" / "hu"
+    source = parse_translation_document((directory.parent / "en.json").read_text(encoding="utf-8"))
+    translated = parse_translation_document(
+        (directory / "translation.json").read_text(encoding="utf-8")
+    )
     assert translated.metadata.build_id == source.metadata.build_id
     for originals, resources in (
         (source.menu, translated.menu),
@@ -98,9 +103,11 @@ def test_rise_preserves_original_source_records() -> None:
 
 
 def test_shadow_trial_preserves_source_slots_and_keys_from_legacy_export() -> None:
-    directory = TRANSLATIONS / "shadow-of-the-tomb-raider-trial"
-    source = json.loads((directory / "en.json").read_text(encoding="utf-8"))
-    document = parse_translation_document((directory / "hu.json").read_text(encoding="utf-8"))
+    directory = TRANSLATIONS / "shadow-of-the-tomb-raider-trial" / "hu"
+    source = json.loads((directory.parent / "en.json").read_text(encoding="utf-8"))
+    document = parse_translation_document(
+        (directory / "translation.json").read_text(encoding="utf-8")
+    )
     assert document.metadata.build_id == source["metadata"]["build_id"]
     assert len(document.menu) == 1
     resource = document.menu[0]
@@ -121,8 +128,8 @@ def test_shadow_trial_preserves_source_slots_and_keys_from_legacy_export() -> No
 
 
 def test_rise_current_coverage_and_package_hash_match_provenance() -> None:
-    directory = TRANSLATIONS / "rise-of-the-tomb-raider"
-    raw = (directory / "hu.json").read_bytes()
+    directory = TRANSLATIONS / "rise-of-the-tomb-raider" / "hu"
+    raw = (directory / "translation.json").read_bytes()
     document = parse_translation_document(raw.decode("utf-8"))
     provenance = json.loads((directory / "provenance.json").read_text(encoding="utf-8"))
     latest = provenance["complete_translation_review_20261027"]
@@ -154,8 +161,10 @@ def test_rise_current_coverage_and_package_hash_match_provenance() -> None:
 
 
 def test_rise_review_is_complete_and_hungarian_uses_real_double_accents() -> None:
-    directory = TRANSLATIONS / "rise-of-the-tomb-raider"
-    document = parse_translation_document((directory / "hu.json").read_text(encoding="utf-8"))
+    directory = TRANSLATIONS / "rise-of-the-tomb-raider" / "hu"
+    document = parse_translation_document(
+        (directory / "translation.json").read_text(encoding="utf-8")
+    )
     provenance = json.loads((directory / "provenance.json").read_text(encoding="utf-8"))
     review = provenance["complete_translation_review_20261027"]
     assert review["reviewed_logical_import_groups"] == 9552
@@ -176,7 +185,9 @@ def test_rise_review_is_complete_and_hungarian_uses_real_double_accents() -> Non
 
 
 def test_rise_named_syria_resources_only_retain_source_equal_names() -> None:
-    raw = (TRANSLATIONS / "rise-of-the-tomb-raider" / "hu.json").read_text(encoding="utf-8")
+    raw = (TRANSLATIONS / "rise-of-the-tomb-raider" / "hu" / "translation.json").read_text(
+        encoding="utf-8"
+    )
     document = parse_translation_document(raw)
     names = {
         "Lara:  Ana!",
@@ -206,7 +217,9 @@ def test_rise_named_syria_resources_only_retain_source_equal_names() -> None:
 
 
 def test_rise_syria_import_meaning_corrections_match_english_sources() -> None:
-    raw = (TRANSLATIONS / "rise-of-the-tomb-raider" / "hu.json").read_text(encoding="utf-8")
+    raw = (TRANSLATIONS / "rise-of-the-tomb-raider" / "hu" / "translation.json").read_text(
+        encoding="utf-8"
+    )
     document = parse_translation_document(raw)
     corrections = {
         "These people were buried alive.": "Ezeket az embereket élve temették el.",
@@ -228,8 +241,8 @@ def test_rise_syria_import_meaning_corrections_match_english_sources() -> None:
 
 
 def test_shadow_trial_updated_package_matches_roundtrip_evidence() -> None:
-    directory = TRANSLATIONS / "shadow-of-the-tomb-raider-trial"
-    raw = (directory / "hu.json").read_bytes()
+    directory = TRANSLATIONS / "shadow-of-the-tomb-raider-trial" / "hu"
+    raw = (directory / "translation.json").read_bytes()
     document = parse_translation_document(raw.decode("utf-8"))
     provenance = json.loads((directory / "provenance.json").read_text(encoding="utf-8"))
     evidence = provenance["updated_batch_gui_roundtrip_20261026"]
