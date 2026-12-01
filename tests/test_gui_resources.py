@@ -257,7 +257,18 @@ def test_gui_resource_lookup_is_cwd_independent(monkeypatch: pytest.MonkeyPatch)
     assert gui_resource("styles.css").is_file()
 
 
-@pytest.mark.parametrize("name", ["../gui.py", "/tmp/gui.html"])
+@pytest.mark.parametrize(
+    "name",
+    [
+        "../gui.py",
+        "/tmp/gui.html",
+        r"\tmp\gui.html",
+        r"C:\tmp\gui.html",
+        r"C:gui.html",
+        r"\\server\share\gui.html",
+        r"..\gui.py",
+    ],
+)
 def test_gui_resource_lookup_rejects_unsafe_paths(name: str) -> None:
     with pytest.raises(ValueError, match="safe relative"):
         gui_resource(name)

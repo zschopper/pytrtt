@@ -1,5 +1,4 @@
 import cProfile
-import pstats
 import struct
 from pathlib import Path
 
@@ -42,9 +41,9 @@ def test_batch_plan_does_not_rescan_every_index_row_for_each_replacement(tmp_pat
     handler = TigerV4Handler(tmp_path, settings)
     plan = profiler.runcall(handler.plan, replacements)
     unpack_calls = sum(
-        stats[1]
-        for (_, _, name), stats in pstats.Stats(profiler).stats.items()
-        if "unpack_from" in name
+        entry.callcount
+        for entry in profiler.getstats()
+        if isinstance(entry.code, str) and "unpack_from" in entry.code
     )
     assert unpack_calls < count * 8
     assert path.read_bytes() == original
@@ -326,7 +325,7 @@ def test_v4_read_rejects_resources_past_eof_and_compressed_data(tmp_path: Path) 
         TigerV4Handler(tmp_path, settings).resources()
 
 
-def test_v4_detects_same_size_changes_and_symlink_replacement(tmp_path: Path) -> None:
+def test_v4_detects_same_size_changes_and_missing_sources(tmp_path: Path) -> None:
     import os
 
     path = tmp_path / "bigfile.000.tiger"
@@ -340,13 +339,31 @@ def test_v4_detects_same_size_changes_and_symlink_replacement(tmp_path: Path) ->
     os.utime(path, ns=(stamp.st_atime_ns, stamp.st_mtime_ns + 1000000000))
     with pytest.raises(ValueError, match="changed"):
         handler.read(resource)
-    os.utime(path, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))
-    other = tmp_path / "original"
-    path.rename(other)
-    path.symlink_to(other)
+    path.unlink()
     with pytest.raises(ValueError, match="changed"):
         handler.read(resource)
-    path.unlink()
+
+
+def test_v4_detects_symlink_replacement(tmp_path: Path) -> None:
+    import os
+
+    path = tmp_path / "bigfile.000.tiger"
+    fixture(path, 1, b"text")
+    settings = ArchiveSettings(
+        "tiger", 4, 0x7FF00000, families=("base",), index_files=(("base", path.name),)
+    )
+    handler = TigerV4Handler(tmp_path, settings)
+    resource = handler.resources()[0]
+    other = tmp_path / "original"
+    other.write_bytes(path.read_bytes())
+    link = tmp_path / "replacement-link"
+    try:
+        link.symlink_to(other)
+    except OSError as error:
+        if os.name == "nt" and getattr(error, "winerror", None) == 1314:
+            pytest.skip("Windows symlink creation requires Developer Mode or symlink privilege")
+        raise
+    link.replace(path)
     with pytest.raises(ValueError, match="changed"):
         handler.read(resource)
 

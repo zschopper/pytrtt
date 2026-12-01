@@ -131,7 +131,7 @@ button:focus-visible, summary:focus-visible { outline: 3px solid rgb(182 111 119
 .result-summary dt { color: #71806f; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
 .result-summary dd { margin: 4px 0 0; overflow-wrap: anywhere; }
 .result-summary div[hidden] { display: none; }
-.result-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.result-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
 .result-actions[hidden] { display: none; }
 .launch-game, .restart, .exit-application { padding: 12px 18px; border-radius: 12px; font-weight: 700; cursor: pointer; }
 .launch-game, .restart { color: white; border: 0; background: #b66f77; }

@@ -5,6 +5,10 @@ separately. Record the Windows version, display scaling, PyTRTT version, build a
 run. Do not use an installed game for modifying tests unless that exact installation was explicitly approved; use a
 copy and preserve its first recovery data.
 
+This is a manual acceptance checklist, not a record that all checks passed. Follow the
+[packaged E2E guide](windows-e2e.md) for builds, artifact hashes, automated runs and current verification limits.
+Synthetic Qt scaling tests do not replace the actual Windows display-setting matrix below.
+
 ## Automated prerequisites
 
 - Run `bash scripts/check.sh` in the development environment.

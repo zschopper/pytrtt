@@ -1,11 +1,14 @@
 """PyInstaller one-file build for the Windows Qt client."""
 
+import os
 from pathlib import Path
 
 from PyInstaller.utils.hooks import collect_submodules
 from scripts.package_data import collect_catalog_translation_data, collect_package_data
 
 project_root = Path(SPECPATH).parent
+e2e_build = os.environ.get("PYTRTT_BUILD_E2E") == "1"
+entry = project_root / ("tests/e2e/packaged_runner.py" if e2e_build else "pytrtt/qt_gui.py")
 gui_root = project_root / "pytrtt" / "resources" / "gui"
 resource_data = collect_package_data(
     project_root,
@@ -18,7 +21,7 @@ translation_data = collect_catalog_translation_data(
 )
 
 analysis = Analysis(
-    [str(project_root / "pytrtt" / "qt_gui.py")],
+    [str(entry)],
     pathex=[str(project_root)],
     binaries=[],
     datas=[*resource_data, *translation_data, (str(project_root / "LICENSE"), ".")],
@@ -28,7 +31,8 @@ analysis = Analysis(
     runtime_hooks=[],
     excludes=[],
     noarchive=False,
-    optimize=1,
+    # Test assertions include workflow actions and must never be compiled away.
+    optimize=0 if e2e_build else 1,
 )
 pyz = PYZ(analysis.pure)
 
@@ -38,7 +42,7 @@ executable = EXE(
     analysis.binaries,
     analysis.datas,
     [],
-    name="PyTRTT",
+    name="PyTRTT-E2E" if e2e_build else "PyTRTT",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

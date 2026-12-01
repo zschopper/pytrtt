@@ -16,7 +16,8 @@ numbers identify the versions investigated. An unknown build means no target bui
 status applies only to the listed game/build. Experimental installations and imported text drafts still have the
 outstanding checks described below; owning a game or having reference files does not establish support.
 
-Status snapshot: **2026-10-26**. The game sections below are ordered by release date.
+Status snapshot: **2026-12-01**. Verification dates below identify the scope of each retained result;
+the snapshot date does not imply every package was retested. Game sections are ordered by release date.
 
 **Current local Steam state:** the Anniversary Demo uses the Hungarian UTF-8 package with English error dialogs;
 the other games remain in their previously recorded states. Hungarian JSON files, font assets and recovery backups
@@ -679,6 +680,11 @@ Integration tests use local samples and original/translated game copies. Configu
 `original_dir` and `translated_dir` in the local TOML file, or use the explicit pytest path options.
 Missing optional samples are skipped. An installation path alone does not enable integration tests.
 New behavior is developed with TDD; binary changes must preserve verified byte-level results.
+
+The opt-in [GUI E2E suite](docs/gui-e2e.md) exercises the real Qt frontend and synthetic archives without
+modifying installed games. [Packaged Windows testing](docs/windows-e2e.md) distinguishes preliminary automation
+from offline, clean-machine and manual release acceptance; default pytest does not run GUI E2E cases.
+The GUI guide includes setup, full and targeted commands, native Windows source execution and failure artifacts.
 
 ### Standalone release data
 

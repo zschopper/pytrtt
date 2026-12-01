@@ -39,6 +39,8 @@ def test_qt_gui_disables_user_zoom_controls() -> None:
     assert "Qt.KeyboardModifier.ControlModifier" in content
     assert "view.setZoomFactor(1.0)" in content
     assert "installEventFilter(self)" in content
+    assert "input_widget.installEventFilter(self)" in content
+    assert "application.installEventFilter(self)" not in content
     assert '"--disable-direct-composition"' in content
     assert "def exitApplication" in content
     assert 'smoke_test = "--smoke-test" in parser_arguments' in content
@@ -87,9 +89,10 @@ def test_windows_packaging_builds_an_installed_app_and_preserves_recovery_data()
     installer = (root / "packaging/PyTRTT.iss").read_text(encoding="utf-8")
     build = (root / "scripts/build-windows.cmd").read_text(encoding="utf-8")
     archive = (root / "scripts/archive-windows-exe.ps1").read_text(encoding="utf-8")
-    assert 'name="PyTRTT"' in specification
+    assert 'name="PyTRTT-E2E" if e2e_build else "PyTRTT"' in specification
+    assert 'set "PYTRTT_BUILD_E2E="' in build
     assert "project_root = Path(SPECPATH).parent" in specification
-    assert 'project_root / "pytrtt" / "qt_gui.py"' in specification
+    assert '"tests/e2e/packaged_runner.py" if e2e_build else "pytrtt/qt_gui.py"' in specification
     assert 'project_root / "packaging" / "package-data.ignore"' in specification
     assert "collect_package_data" in specification
     assert "collect_catalog_translation_data" in specification

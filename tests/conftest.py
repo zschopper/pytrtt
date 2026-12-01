@@ -9,6 +9,7 @@ from tests.game_samples import GameSamples
 
 
 def pytest_addoption(parser: pytest.Parser) -> None:
+    parser.addoption("--gui-e2e", action="store_true", help="Run isolated real-Qt GUI E2E cases")
     group = parser.getgroup("game samples")
     group.addoption(
         "--game",
@@ -65,6 +66,9 @@ def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item
     explicit = bool(games) or "integration" in config.option.markexpr
     selected, excluded = [], []
     for item in items:
+        if item.get_closest_marker("gui_e2e") is not None and not config.getoption("gui_e2e"):
+            excluded.append(item)
+            continue
         integration = item.get_closest_marker("integration") is not None
         marker = item.get_closest_marker("game")
         if integration and (

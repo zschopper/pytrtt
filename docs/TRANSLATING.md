@@ -1,8 +1,9 @@
 # Translating a Game into Your Language
 
 This guide explains how to contribute a language for a game and build listed in the [README support
-table](../README.md#current-support). PyTRTT currently runs from Python source; a standalone Windows release
-is not available yet.
+table](../README.md#current-support). PyTRTT supports Python source runs and native standalone Windows builds.
+Standalone build verification is not a published release: clean-machine and manual release acceptance remain pending.
+See the [Windows acceptance guide](windows-e2e.md) for the tested scope and remaining checks.
 
 Read the [game translation guidance](GAME_TRANSLATION_GUIDE.md) before starting. It explains how to request support for
 a new language and links the shared workflow to the special requirements of each game:

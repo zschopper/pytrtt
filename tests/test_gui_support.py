@@ -324,8 +324,9 @@ def test_safe_exit_request_is_checked_after_install(
     assert safe_exit_completed
 
 
+@pytest.mark.parametrize("action", ["restore", "install"])
 def test_failed_restore_is_returned_without_safe_exit(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, action: str
 ) -> None:
     inspection = InstallationInspection(
         InstallationCandidate(_entry(), tmp_path / "game", "Manual"),
@@ -334,13 +335,17 @@ def test_failed_restore_is_returned_without_safe_exit(
         restore_path=tmp_path / "transaction",
     )
     failed = replace(inspection, status=InstallationStatus.ERROR, detail="restore failed")
+    monkeypatch.setattr(
+        "pytrtt.gui_support.apply_translation", lambda *_args, **_kwargs: inspection
+    )
     monkeypatch.setattr("pytrtt.gui_support.restore_translation", lambda *_args, **_kwargs: failed)
 
     result, safe_exit_completed = run_translation_operation(
         inspection,
-        "restore",
+        action,
         transaction_root=tmp_path / "transactions",
         transaction_roots=(tmp_path / "transactions",),
+        safe_exit_requested=True,
     )
 
     assert result is failed

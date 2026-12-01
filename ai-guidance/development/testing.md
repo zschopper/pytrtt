@@ -13,6 +13,9 @@
   Repeat `--game` for multiple games; `--samples-dir PATH` and `--game-copy tra=PATH` override sample locations.
 - Run checks appropriate to the change and report their actual results. Full checks: `bash scripts/check.sh`;
   targeted tests: `bash scripts/dev.sh run --locked pytest tests/TEST_FILE.py -q` (replace the filename).
+- Real-Qt GUI tests are opt-in: `bash scripts/test-gui-e2e.sh -q`; default pytest excludes them.
+  Follow [GUI E2E](../../docs/gui-e2e.md) for synthetic isolation, runtime requirements and failure artifacts,
+  and [Windows acceptance](../../docs/windows-e2e.md) for packaged evidence and separate manual release gates.
 - New source directories must be covered by Ruff, mypy, and the check script.
   Documentation changes require Markdown lint; no new behavior tests are needed for prose-only edits.
 - For binary changes, verify structural invariants, unchanged bytes, and restoration, not just successful execution.

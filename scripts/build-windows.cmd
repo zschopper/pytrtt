@@ -1,5 +1,6 @@
 @echo off
 setlocal
+set "PYTRTT_BUILD_E2E="
 cd /d "%~dp0.."
 set "PYTRTT_BUILD_ROOT=%LOCALAPPDATA%\PyTRTT\build-cache"
 set "PYTRTT_BUILD_CLEAN="

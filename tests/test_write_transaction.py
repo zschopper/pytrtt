@@ -77,6 +77,7 @@ def test_transaction_uses_the_write_plan_protocol_for_input_validation(tmp_path:
 
 def test_execute_saves_only_changed_ranges_and_applies_the_staged_plan(tmp_path: Path) -> None:
     data_dir, transaction_dir, original = make_fixture(tmp_path)
+    original_mode = stat.S_IMODE((data_dir / "bigfile.000").stat().st_mode)
     entry = BigFileEntry(0, 0x12345678, 8, 2, 0xFFFFFFE1, 0xABCDEF01)
     plan = plan_replacements(
         data_dir,
@@ -97,7 +98,8 @@ def test_execute_saves_only_changed_ranges_and_applies_the_staged_plan(tmp_path:
     ]
     assert original[:24] in backups
     assert any(backup.startswith(b"original") for backup in backups)
-    assert stat.S_IMODE((data_dir / "bigfile.000").stat().st_mode) == 0o640
+    assert stat.S_IMODE((data_dir / "bigfile.000").stat().st_mode) == original_mode
+    assert manifest["files"]["bigfile.000"]["original_mode"] == original_mode
     assert (
         manifest["files"]["bigfile.000"]["original_sha256"] == hashlib.sha256(original).hexdigest()
     )
@@ -198,6 +200,7 @@ def test_font_original_raw_is_saved_with_restore_data_and_restored(tmp_path: Pat
 
 def test_restore_returns_exact_original_bytes_and_is_idempotent(tmp_path: Path) -> None:
     data_dir, transaction_dir, original = make_fixture(tmp_path)
+    original_mode = stat.S_IMODE((data_dir / "bigfile.000").stat().st_mode)
     entry = BigFileEntry(0, 0x12345678, 8, 2, 0xFFFFFFE1, 0xABCDEF01)
     plan = plan_replacements(
         data_dir,
@@ -211,9 +214,10 @@ def test_restore_returns_exact_original_bytes_and_is_idempotent(tmp_path: Path) 
     transaction.restore_write_plan(data_dir, transaction_dir)
 
     assert (data_dir / "bigfile.000").read_bytes() == original
-    assert stat.S_IMODE((data_dir / "bigfile.000").stat().st_mode) == 0o640
+    assert stat.S_IMODE((data_dir / "bigfile.000").stat().st_mode) == original_mode
     manifest = json.loads((transaction_dir / "journal.json").read_text(encoding="utf-8"))
     assert manifest["status"] == "restored"
+    assert manifest["files"]["bigfile.000"]["original_mode"] == original_mode
 
 
 def test_apply_rejects_files_changed_after_the_dry_run(tmp_path: Path) -> None:

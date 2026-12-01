@@ -7,6 +7,7 @@ import json
 import os
 import re
 import shutil
+import sys
 import tempfile
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
@@ -25,13 +26,14 @@ class TransactionError(RuntimeError):
 
 
 def _acquire_descriptor(descriptor: int) -> None:
-    if os.name == "nt":
-        msvcrt_module: Any = __import__("msvcrt")
+    if sys.platform == "win32":
+        import msvcrt
+
         if os.fstat(descriptor).st_size == 0:
             os.write(descriptor, b"\0")
         os.lseek(descriptor, 0, os.SEEK_SET)
         try:
-            msvcrt_module.locking(descriptor, msvcrt_module.LK_NBLCK, 1)
+            msvcrt.locking(descriptor, msvcrt.LK_NBLCK, 1)
         except OSError as exc:
             raise TransactionError("another write operation is active for this directory") from exc
     else:
@@ -44,10 +46,11 @@ def _acquire_descriptor(descriptor: int) -> None:
 
 
 def _release_descriptor(descriptor: int) -> None:
-    if os.name == "nt":
-        msvcrt_module: Any = __import__("msvcrt")
+    if sys.platform == "win32":
+        import msvcrt
+
         os.lseek(descriptor, 0, os.SEEK_SET)
-        msvcrt_module.locking(descriptor, msvcrt_module.LK_UNLCK, 1)
+        msvcrt.locking(descriptor, msvcrt.LK_UNLCK, 1)
     else:
         import fcntl
 

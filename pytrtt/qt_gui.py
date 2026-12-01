@@ -104,12 +104,13 @@ class FixedZoomWebEngineView(QWebEngineView):
 
     def __init__(self, parent: QMainWindow) -> None:
         super().__init__(parent)
-        application = QApplication.instance()
-        if application is not None:
-            application.installEventFilter(self)
+        # A global Python event filter also intercepts Chromium's internal events
+        # and can crash QtWebEngine. Only observe the renderer's input widget.
+        input_widget = self.focusProxy()
+        if input_widget is not None:
+            input_widget.installEventFilter(self)
 
-    def eventFilter(self, watched: QObject, event: QEvent) -> bool:  # noqa: N802
-        del watched
+    def eventFilter(self, _watched: QObject, event: QEvent) -> bool:  # noqa: N802
         if (
             event.type() == QEvent.Type.Wheel
             and isinstance(event, QWheelEvent)
@@ -850,7 +851,12 @@ def main(arguments: Sequence[str] | None = None) -> int:
     window.show()
     if not smoke_test:
         QTimer.singleShot(0, window.recover_interrupted_operations)
-    return application.exec()
+    exit_code = application.exec()
+    # Destroy the page/view while Qt and its default WebEngine profile still exist.
+    # QObject signal connections can otherwise retain the window until interpreter shutdown.
+    window.deleteLater()
+    application.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+    return exit_code
 
 
 def configure_debug_logging() -> Path:

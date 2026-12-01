@@ -27,6 +27,7 @@ testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "-ra --strict-markers --strict-config"
 markers = [
+    "gui_e2e: opt-in real Qt WebEngine, bridge and synthetic-archive workflows",
     "integration: explicitly enabled checks using game samples",
     "game(name, build): game and build required by a local integration test",
     "toolchain: development environment smoke checks",

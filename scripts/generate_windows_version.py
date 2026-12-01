@@ -56,11 +56,14 @@ def main() -> None:
     """Write files consumed by PyInstaller, Inno Setup, and the application."""
     version = project_version()
     packaging = PROJECT_ROOT / "packaging"
-    (packaging / "version-info.txt").write_text(version_info(version), encoding="utf-8")
-    (packaging / "version.txt").write_text(version + "\n", encoding="ascii")
+    (packaging / "version-info.txt").write_text(
+        version_info(version), encoding="utf-8", newline="\n"
+    )
+    (packaging / "version.txt").write_text(version + "\n", encoding="ascii", newline="\n")
     (PROJECT_ROOT / "pytrtt/version.py").write_text(
         f'"""Application version synchronized from project metadata."""\n\nVERSION = "{version}"\n',
         encoding="utf-8",
+        newline="\n",
     )
     print(version)
 

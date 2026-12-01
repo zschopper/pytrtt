@@ -1,8 +1,27 @@
 # Changelog
 
-## Unreleased — 2026-10-26
+## Unreleased
 
-### Motivation
+### Latest status — 2026-12-01
+
+- Closed the Hungarian TR2013 contextual audit for Steam build `9573671`; accepted language decisions are recorded
+  in the [final report](translations/tomb-raider/hu/audit.md). Runtime binding caveats remain technical limitations,
+  not open language decisions. The revised text has no new game-appearance verification.
+- Separated translation packages, assets, provenance and language-specific audit documentation by target language.
+  Shared English sources remain at game level; migrated payload bytes are unchanged. See the
+  [layout and contribution rules](translations/README.md). The GUI still selects one maintained package per game.
+- Added opt-in real-Qt synthetic E2E workflows, packaged Windows test builds, transferable kits and evidence checking.
+  Fixed failed-restore safe-exit reporting, Qt startup/shutdown issues and Windows path/encoding portability.
+  See the [execution guide](docs/gui-e2e.md) and [Windows acceptance procedure](docs/windows-e2e.md).
+- After migration, default Linux tests passed 516 tests with 3 platform skips; native Windows passed 517 with
+  2 platform skips. Both deselected 45 opt-in tests. The Linux GUI suite passed 26 tests; four targeted native
+  Windows GUI regressions passed. Static and Markdown checks passed.
+- Packaged evidence predates the directory migration: both EXEs need rebuilding and new hash-bound verification.
+  Clean-machine and manual release acceptance remain pending; source results do not establish release readiness.
+
+### Earlier unreleased work — from 2026-10-26
+
+#### Motivation
 
 - Real TR2013 updates exposed two different causes behind apparent unknown modifications: unbound translation memory
   and an older installed package that differed from the revised package. Make those states actionable without
@@ -20,7 +39,7 @@
 - Trial/full-game source and timing differences required explicit reconciliation rather than blind translation reuse.
   Preserve target-build identities and confirm that restoration leaves the package installable again.
 
-### Added
+#### Added
 
 - Complete Rise Hungarian text draft: 27,111 interface and 28,214 subtitle fields filled, no nonblank-source gaps;
   9,552 legacy import groups individually reviewed. Preserve deliberate names, prayers and fictional-language lines.
@@ -55,7 +74,7 @@
 - Translation-memory import and binding tools, verified filename lists, and a Windows GUI launcher.
 - A helper script for archiving staged project files.
 
-### Changed
+#### Changed
 
 - GUI and CLI recovery data now defaults to `transactions/<game-id>/<timestamp>/` beside the program. Source runs
   use the project root; bundled applications use the executable directory. The CLI override remains available.
@@ -81,7 +100,7 @@
 - Added contributor guidance for requesting a new language, submitting JSON or story-transcript translations,
   reusing translation memory safely, localizing the application, and handling each game's special requirements.
 
-### Fixed
+#### Fixed
 
 - Avoid rescanning every TIGER v4 index row for each replacement when planning a complete translation. Build a
   family/hash/locale lookup once, preserving duplicate-row rejection, placement bytes and source-integrity checks.
@@ -97,7 +116,7 @@
 - Preserved resource-layer identities, control placeholders, timing prefixes and unrelated language slots in the new
   Rise text writers and targeted subtitle batches.
 
-### Validation and scope
+#### Validation and scope
 
 - Added regression coverage for archive variants, layered and embedded fonts, text formats, portable recovery paths,
   translation memory, GUI workflows, and independent installation/restoration of identical game copies.

@@ -703,12 +703,10 @@ def run_translation_operation(
         and result.status is InstallationStatus.ALREADY_TRANSLATED
         and result.restore_path is not None
     ):
-        return (
-            restore_translation(
-                result,
-                transaction_roots=transaction_roots,
-                progress=progress,
-            ),
-            True,
+        restored = restore_translation(
+            result,
+            transaction_roots=transaction_roots,
+            progress=progress,
         )
+        return restored, restored.status is InstallationStatus.RESTORED
     return result, False

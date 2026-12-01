@@ -71,9 +71,9 @@ def test_profile_selects_defaults_by_translation_language(tmp_path: Path) -> Non
 
 def test_profile_can_supply_ordered_optional_capacity_languages(tmp_path: Path) -> None:
     path = profile_file(tmp_path)
-    value = json.loads(path.read_text())
+    value = json.loads(path.read_text(encoding="utf-8"))
     value["translation_defaults"]["hu"]["clear_subtitle_languages_on_overflow"] = [9, 1]
-    path.write_text(json.dumps(value))
+    path.write_text(json.dumps(value), encoding="utf-8")
     profile = load_profile(path)
     source = document(target="hu")
     assert profile.compile(source).clear_subtitle_languages_on_overflow == ()
