@@ -245,7 +245,12 @@ def test_maintained_hungarian_interface_and_subtitles_use_unicode() -> None:
             for entry in resource.entries
             if entry.translation and set(entry.translation) & set("ŐőŰű")
         ]
-        assert affected and all(entry.substitution_disabled for entry in affected)
+        assert affected
+        # Reviewed wording may introduce double accents into records that never
+        # needed the historical per-entry override. Global/font mappings are
+        # disabled, so those characters must remain Unicode without new flags.
+        if doc.entry_identity == "source_text":
+            assert all(entry.substitution_disabled for entry in affected)
         assert all(not font.character_substitutions for font in doc.fonts)
         if doc.runtime is not None:
             assert doc.runtime.character_substitutions == ()

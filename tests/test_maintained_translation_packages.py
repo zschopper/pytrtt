@@ -10,6 +10,74 @@ from pytrtt.packages.translation import parse_translation_document
 TRANSLATIONS = Path(__file__).resolve().parents[1] / "translations"
 
 
+def test_tr2013_imported_audit_preserves_package_identity_and_reviewed_files() -> None:
+    directory = TRANSLATIONS / "tomb-raider"
+    evidence = json.loads((directory / "provenance.json").read_text(encoding="utf-8"))[
+        "contextual_language_audit_import_20261125"
+    ]
+    raw = (directory / evidence["package"]).read_bytes()
+    latest = json.loads((directory / "provenance.json").read_text(encoding="utf-8"))[
+        "stalker_name_decision_20261125"
+    ]
+    current = json.loads((directory / "provenance.json").read_text(encoding="utf-8"))[
+        "ripper_name_decision_20261126"
+    ]
+    closure = json.loads((directory / "provenance.json").read_text(encoding="utf-8"))[
+        "audit_closure_20261126"
+    ]
+    assert hashlib.sha256(raw).hexdigest() == closure["after_sha256"]
+    assert closure["status"] == "closed_user_accepted"
+    assert closure["open_audit_questions"] == closure["pending_user_decisions"] == 0
+    assert closure["reviewed_unchanged"] + closure["corrected"] == 19888
+    assert len(closure["changes_since_import"]) == 24
+    assert len(closure["accepted_transcript_candidate_ids"]) == 7
+    document = parse_translation_document(raw.decode("utf-8"))
+    assert document.metadata.build_id == "9573671"
+    assert sum(len(r.entries) for r in document.menu) == evidence["menu_records"] == 14097
+    assert sum(len(r.entries) for r in document.subtitles) == evidence["subtitle_records"] == 5791
+    data = json.loads(raw)
+    for section in ("menu", "subtitles"):
+        for resource in data[section]:
+            for entry in resource["entries"]:
+                entry.pop("translation", None)
+    identity = json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    assert (
+        hashlib.sha256(identity.encode("utf-8")).hexdigest()
+        == (evidence["identity_without_translations_sha256"])
+    )
+    for name, expected in closure["transcripts"].items():
+        assert hashlib.sha256((directory / name).read_bytes()).hexdigest() == expected
+    matches = [e for r in document.menu for e in r.entries if e.source in latest["translations"]]
+    assert len(matches) == latest["changed_records"] == 12
+    assert all(e.translation == latest["translations"][e.source] for e in matches)
+    ripper = [e for r in document.menu for e in r.entries if e.source == "Ripper Combat"]
+    assert len(ripper) == current["changed_records"] == 4
+    assert all(e.translation == "Ádáz harc" for e in ripper)
+    assert current["status"] == "provisional_user_approved"
+    scramble = json.loads((directory / "provenance.json").read_text(encoding="utf-8"))[
+        "scramble_wording_decision_20261126"
+    ]
+    prompts = [e for r in document.menu for e in r.entries if e.source == scramble["source"]]
+    assert len(prompts) == scramble["physical_records"] == 4
+    assert all(e.translation == scramble["translation"] for e in prompts)
+    fragments = [e for r in document.menu for e in r.entries if e.source == "to "]
+    assert len(fragments) == 4
+    assert all(e.translation == "-> " for e in fragments)
+    for locator, expected in closure["retained_subtitles"].items():
+        resource_hash, entry_id = locator.split(":")
+        retained = [
+            e
+            for r in document.subtitles
+            if r.resource_hash == resource_hash
+            for e in r.entries
+            if e.entry_id == int(entry_id)
+        ]
+        assert len(retained) == 1
+        assert retained[0].translation == expected
+    assert evidence["audit_reported_unresolved"] == 26
+    assert evidence["unresolved_transcript_bindings"] == 7
+
+
 def test_rise_preserves_original_source_records() -> None:
     directory = TRANSLATIONS / "rise-of-the-tomb-raider"
     source = parse_translation_document((directory / "en.json").read_text(encoding="utf-8"))

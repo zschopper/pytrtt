@@ -69,14 +69,18 @@ does not establish arbitrary embedded-text or unexamined DLC coverage. Human aut
 structural QA, linguistic proofreading and gameplay checks are separate results. “Needs review” means the current
 assembled package has no documented complete linguistic sign-off.
 
+The [TR 2013 contextual audit imported on 2026-11-25](docs/tr2013-language-audit.md) covers all 19,888 physical
+records in the Steam `9573671` package and was closed with user acceptance on 2026-11-26, with no open language-audit
+questions. Exact runtime bindings remain documented technical caveats, not pending review decisions.
+The revised wording has not received a new archive roundtrip or in-game display test.
+
 Legacy human authors and editors are recorded in [translation credits](TRANSLATION_CREDITS.md). The supplied
 Guardian of Light package does not identify its contributors or production method; its new additions were produced
 by this AI assistant. AI-authored additions are not counted as human translation because they were entered manually
 or passed structural QA. The same distinction applies to Underworld's gap fills and the Temple of Osiris draft.
 Historical releases and official reference text are not evidence that every current import or new addition was
-proofread. Tomb Raider (2013)'s 48 unmatched records comprise 32 nonempty interface texts, one nonempty subtitle and 15
-empty source records; the outstanding text includes privacy notices, terms of service and Epic/Steam multiplayer
-messages.
+proofread. Tomb Raider (2013)'s historical 48 unmatched records comprised 33 nonempty texts, subsequently translated,
+and 15 empty source records. Its contextual Hungarian language audit was closed with user acceptance on 2026-11-26.
 
 Binary localization covers fonts, glyph maps and other language-dependent non-text assets. A “not assessed” entry
 means necessity is unknown, not that replacement is unnecessary. Shared
@@ -286,7 +290,7 @@ Steam build: `9573671`. **Status:** 🟡 Experimental; font appearance verified.
 | Resolved filenames | 🟡 2 missing |
 | Text extraction | 🟢 Complete selected text |
 | Translation / origin | 🟡 Human legacy + 33 build-specific AI additions; 19,888 bound records |
-| Proofreading | 🟡 New batch appearance reviewed in game; linguistic sign-off pending |
+| Proofreading | 🟢 Contextual language audit closed with user acceptance, 2026-11-26 |
 | Binary format / need | 🟢 DRM v22 / GFX fonts; required |
 | Binary localization | 🟢 Packaged and observed glyphs verified; Steam original restored |
 | Game-specific guidance | 🟢 [Tomb Raider (2013) guidance](docs/GAME_TRANSLATION_GUIDE.md#tomb-raider-2013) |
@@ -302,7 +306,8 @@ double-acute-to-circumflex substitutions for interface text and subtitles. The u
 installation on 2026-10-26, then successful GUI restoration and renewed translation availability. This confirms the
 observed screens, not every font consumer or subtitle scene.
 
-**Remaining:** complete linguistic proofreading and broaden screen/line-wrapping coverage.
+**Language audit:** closed; see the [final report](docs/tr2013-language-audit.md).
+**Separate technical verification:** broaden screen/line-wrapping coverage for the revised package.
 The 15 empty unmatched source records are tracked separately from
 untranslated text. See the
 [provenance and verification limits](translations/tomb-raider/provenance.json).

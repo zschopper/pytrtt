@@ -54,6 +54,10 @@ directory. Do not edit the profile or runtime settings unless you are working wi
 
 ## 3. Translate the JSON
 
+For the final Hungarian review of TR 2013, Rise and Shadow, use the
+[portable contextual audit kit](translation-audit.md) and its reusable prompt. It covers multilingual reference
+extraction, connected dialogue, subtitle length, formatting preservation and transcript/package reconciliation.
+
 The content categories are **Interface** (Hungarian: **Felhasználói felület**) and **Subtitles**
 (Hungarian: **Feliratok**). Interface covers menus, settings, HUD, prompts, and other UI text; subtitles cover
 both cinematic and in-game dialogue captions. For compatibility, their JSON keys remain `menu` and `subtitles`;
